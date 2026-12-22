@@ -1,0 +1,816 @@
+/* ==========================================================================
+   AGENCE KLIP — 1:1 Reference Visual Identity (Daydream Architectural System)
+   Exact palette, typography weights, hairline borders & sculptural 3D device
+   ========================================================================== */
+
+:root {
+  /* Exact Tonal Silver-Grey Studio Palette from Reference Photo */
+  --bg-outer: #dcdde0;
+  --bg-canvas-tl: #d2d3d6;
+  --bg-canvas-mid: #c6c7ca;
+  --bg-canvas-br: #babcbf;
+
+  /* Ink & Typography Colors */
+  --ink-primary: #171719;
+  --ink-secondary: #4e5055;
+  --ink-muted: #8e9095; /* Exact "Scale Faster." muted grey */
+  --ink-on-dark: #f5f5f7;
+
+  /* Obsidian / Charcoal Hardware Tones */
+  --obsidian-btn-top: #262629;
+  --obsidian-btn-mid: #1a1a1d;
+  --obsidian-btn-bot: #131315;
+
+  /* Hairline White Borders (Signature of the Reference UI) */
+  --hairline-white: rgba(255, 255, 255, 0.52);
+  --hairline-white-strong: rgba(255, 255, 255, 0.72);
+  --hairline-white-soft: rgba(255, 255, 255, 0.34);
+
+  /* Accents */
+  --signal-orange: #f26a21;
+  --signal-orange-deep: #d95611;
+  --led-amber: #ffba52;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-canvas-mid);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  max-width: 100%;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(238, 239, 242, 0.75) 0%, transparent 48%),
+    radial-gradient(circle at 85% 75%, rgba(176, 178, 182, 0.55) 0%, transparent 55%),
+    linear-gradient(135deg, var(--bg-canvas-tl) 0%, var(--bg-canvas-mid) 52%, var(--bg-canvas-br) 100%);
+  background-attachment: fixed;
+}
+
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+
+/* Hide horizontal scrollbar on mobile filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ultra-delicate Architectural Blueprint Grid (1:1 Reference Match) */
+.blueprint-grid {
+  position: relative;
+}
+
+.blueprint-grid::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-size: 240px 240px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.17) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.17) 1px, transparent 1px);
+}
+
+.blueprint-grid > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fine CRT / Pixel Matrix Grid inside 3D Hardware Screen */
+.crt-pixel-grid {
+  background-size: 16px 16px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+}
+
+/* ==========================================================================
+   Typography — Exact Weight & Tracking from Reference Screenshot
+   ========================================================================== */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Notice: Reference H1 is sleek Medium (500) with fluid responsive clamp */
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.036em;
+  line-height: 1.09;
+  font-size: clamp(1.9rem, 5.2vw, 3.55rem);
+}
+
+.section-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.033em;
+  line-height: 1.12;
+  font-size: clamp(1.65rem, 3.8vw, 2.65rem);
+}
+
+/* ==========================================================================
+   Signature Letter-by-Letter Animation — "Agence Klip"
+   ========================================================================== */
+.klip-brand-word {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: pre;
+  cursor: pointer;
+}
+
+.klip-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(85%) scale(0.88);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1.38, 0.36, 1),
+    color 0.26s ease,
+    text-shadow 0.26s ease;
+  will-change: transform, opacity, color;
+}
+
+.klip-char.is-space {
+  width: 0.28em;
+}
+
+/* Staggered 40ms Elastic Bounce on Page Load */
+.klip-char.is-entered {
+  animation: klipElasticIn 0.72s cubic-bezier(0.2, 1.42, 0.34, 1) forwards;
+  animation-delay: calc(var(--char-index, 0) * 40ms);
+}
+
+.klip-char.is-ready {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes klipElasticIn {
+  0% {
+    opacity: 0;
+    transform: translateY(92%) scale(0.82);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-16%) scale(1.05);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(5%) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%) scale(1);
+  }
+}
+
+/* Periodic & Scroll Living Fluid Wave */
+.klip-char.is-waving {
+  animation: klipFluidWave 0.68s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-delay: calc(var(--char-index, 0) * 38ms);
+}
+
+@keyframes klipFluidWave {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  44% {
+    transform: translateY(-0.2em) scale(1.06);
+    color: var(--signal-orange);
+    text-shadow: 0 6px 16px rgba(242, 106, 33, 0.26);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hover Staggered Lift + Color Shift */
+.klip-brand-trigger:hover .klip-char.is-ready {
+  transform: translateY(-0.17em) scale(1.05);
+  color: var(--signal-orange);
+  text-shadow: 0 6px 16px rgba(242, 106, 33, 0.24);
+  transition-delay: calc(var(--char-index, 0) * 24ms);
+}
+
+.klip-brand-trigger .klip-char.is-ready:hover {
+  transform: translateY(-0.28em) scale(1.14) !important;
+  color: var(--signal-orange-deep) !important;
+  transition-delay: 0ms !important;
+}
+
+/* ==========================================================================
+   Exact Reference Glass Pills, Hairline Borders & Obsidian Buttons
+   ========================================================================== */
+
+/* Floating Translucent Pill Navbar (1:1 Reference Photo Match) */
+.nav-reference-pill {
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow:
+    0 10px 28px -14px rgba(15, 15, 18, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Hairline Transparent Pill (Badge, Avatar Pill, Social Circles) */
+.hairline-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--hairline-white);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Tactile Matte-Charcoal Primary CTA ("Book a Free Strategy Call ->" & "Book a Demo ->") */
+.btn-obsidian {
+  background: linear-gradient(180deg, var(--obsidian-btn-top) 0%, var(--obsidian-btn-mid) 52%, var(--obsidian-btn-bot) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 10px 22px -8px rgba(12, 12, 15, 0.42),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-obsidian:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 14px 28px -8px rgba(12, 12, 15, 0.52),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34);
+}
+
+/* Secondary Hairline Outline Button ("View Our Work" 1:1 Replica) */
+.btn-frosted {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-primary);
+  border: 1px solid rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-frosted:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.85);
+  transform: translateY(-1.5px);
+}
+
+/* Cards across Sections */
+.glass-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.54);
+  box-shadow:
+    0 18px 38px -20px rgba(16, 16, 20, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.34s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.82);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.13) 100%);
+  box-shadow:
+    0 24px 48px -18px rgba(16, 16, 20, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+.obsidian-card {
+  background: linear-gradient(155deg, #27282c 0%, #161619 52%, #0e0e10 100%);
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 26px 54px -18px rgba(10, 10, 12, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.obsidian-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 186, 82, 0.34);
+}
+
+/* Signal Orange Dot inside Badge */
+.signal-dot {
+  width: 8.5px;
+  height: 8.5px;
+  border-radius: 9999px;
+  background: var(--signal-orange);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Photorealistic Sculptural 3D Hardware Device (KJ-PIXEL-01 -> AK-KLIP-01)
+   Modeled 1:1 on the Reference Photo's Gunmetal Bezel, Cutouts, Screws & Pins
+   ========================================================================== */
+.hw-perspective {
+  perspective: 1500px;
+}
+
+.hw-sculpture {
+  position: relative;
+  width: 100%;
+  max-width: 455px;
+  margin: 0 auto;
+  transform: rotateY(-14deg) rotateX(7deg) rotateZ(-2deg);
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Glossy Piano-Black Outer Lower Body with Right-Side Sculpted Cutout & Specular Rim */
+.hw-outer-shell {
+  position: relative;
+  border-radius: 38px;
+  padding: 16px 18px 0 18px;
+  background:
+    radial-gradient(circle at 18% 15%, #3d3f44 0%, transparent 45%),
+    linear-gradient(145deg, #2b2c30 0%, #17171a 45%, #0c0c0e 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    /* Deep 3D Extruded Right Wall & Studio Softbox Specular Edge */
+    12px 10px 0 -1px #111113,
+    15px 12px 0 0 rgba(255, 255, 255, 0.72),
+    20px 18px 0 1px #0b0b0d,
+    28px 38px 65px -10px rgba(10, 10, 14, 0.55),
+    inset 0 2px 3px rgba(255, 255, 255, 0.28),
+    inset -4px -8px 16px rgba(0, 0, 0, 0.85);
+}
+
+/* Right-Side White/Silver Mechanical Hinge Tab ("X" module visible on upper-right of photo!) */
+.hw-side-module-right {
+  position: absolute;
+  top: 64px;
+  right: -19px;
+  width: 24px;
+  height: 56px;
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(180deg, #f3f4f6 0%, #d1d5db 55%, #6b7280 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 6px 10px 18px rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: -1;
+}
+
+/* Left-Side Micro Mechanical Tab ("x" tab sticking out on mid-left in photo!) */
+.hw-side-tab-left {
+  position: absolute;
+  top: 52%;
+  left: -13px;
+  width: 15px;
+  height: 24px;
+  border-radius: 5px 0 0 5px;
+  background: linear-gradient(180deg, #d4d4d8 0%, #71717a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #111113;
+  box-shadow: -3px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Satin Brushed Gunmetal-Grey Anodized Upper Screen Bezel (Exact Top-Left Studio Highlight!) */
+.hw-gunmetal-lid {
+  position: relative;
+  border-radius: 30px;
+  padding: 20px 20px 16px 20px;
+  background:
+    radial-gradient(circle at 14% 10%, #a5a7ac 0%, #6d6f74 34%, #3d3e43 72%, #25262a 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 14px 24px -6px rgba(0, 0, 0, 0.72),
+    0 4px 0 0 #121215,
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset -2px -3px 8px rgba(0, 0, 0, 0.6);
+  transform-origin: 50% 100%;
+  transition: transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1);
+}
+
+/* Subtle Architectural Seam Lines across Bezel Sides (matching photo!) */
+.hw-gunmetal-lid::before,
+.hw-gunmetal-lid::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+}
+.hw-gunmetal-lid::before { top: 34%; }
+.hw-gunmetal-lid::after { top: 68%; }
+
+.hw-gunmetal-lid.is-flipping {
+  animation: lidMechanicalFlip 0.74s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes lidMechanicalFlip {
+  0% {
+    transform: rotateX(0deg);
+    filter: blur(0px);
+  }
+  44% {
+    transform: rotateX(-55deg) scale(0.96);
+    filter: blur(1.2px);
+  }
+  76% {
+    transform: rotateX(7deg) scale(1.01);
+    filter: blur(0px);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+/* Recessed Matte Charcoal CRT / Pixel Matrix Screen */
+.hw-crt-screen {
+  position: relative;
+   z-index: 2;
+  aspect-ratio: 16 / 11;
+  border-radius: 8px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, #56585e 0%, #37393e 52%, #26272b 100%);
+  border: 2px solid #1a1b1e;
+  box-shadow:
+    inset 0 4px 18px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* Diagonal Softbox Reflection on Screen Glass */
+.hw-crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Recessed Circular Torx Screws on Screen Bezel */
+.hw-torx-screw {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #525459 0%, #18191c 75%);
+  border: 1.5px solid rgba(0, 0, 0, 0.75);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 2px 4px rgba(0, 0, 0, 0.8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 9px;
+}
+
+/* Flush Warm-Charcoal Matrix Touch Pad Grid (Lower Half of Device) */
+.hw-touch-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5px;
+  background: #0d0d0f;
+  padding: 2px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.85);
+}
+
+.matrix-key {
+  position: relative;
+  height: 48px;
+  background: linear-gradient(180deg, #2d2c2a 0%, #222120 100%);
+  border: none;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.matrix-key:hover {
+  background: linear-gradient(180deg, #383734 0%, #292826 100%);
+}
+
+.matrix-key:active {
+  transform: scale(0.96);
+}
+
+.matrix-key-glyph {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.18);
+  transition: color 0.22s ease, text-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.matrix-key-sub {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.2);
+  margin-top: 1px;
+}
+
+.matrix-key.is-lit .matrix-key-glyph,
+.matrix-key.is-active-mode .matrix-key-glyph {
+  color: var(--led-amber);
+  text-shadow:
+    0 0 10px rgba(255, 186, 82, 0.92),
+    0 0 20px rgba(242, 106, 33, 0.6);
+  transform: scale(1.08);
+}
+
+.matrix-key.is-active-mode .matrix-key-sub {
+  color: rgba(255, 186, 82, 0.82);
+}
+
+/* Recessed Bottom Notch with Gold PCB Edge Pins (Exact Match to Photo Bottom!) */
+.hw-bottom-notch {
+  margin: 10px auto 0 auto;
+  width: 58%;
+  height: 16px;
+  background: #09090b;
+  border-radius: 8px 8px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+}
+
+.gold-connector-pins {
+  height: 9px;
+  width: 118px;
+  background: repeating-linear-gradient(
+    90deg,
+    #cfa046 0px,
+    #f6d788 2.5px,
+    #78591c 3.5px,
+    #09090b 3.5px,
+    #09090b 6.5px
+  );
+}
+
+/* Floating Thin White HUD Alignment Arrows around 3D Device */
+.hud-reticle {
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.72);
+  animation: hudFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes hudFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.72; }
+  50% { transform: translateY(-4px); opacity: 0.96; }
+}
+
+/* ==========================================================================
+   Widescreen 16:9 Showreel Glow Wrapper
+   ========================================================================== */
+.showreel-glow-wrapper {
+  position: relative;
+}
+
+.showreel-glow-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 32px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(242, 106, 33, 0.22) 0%,
+    rgba(20, 20, 24, 0.16) 50%,
+    transparent 76%
+  );
+  filter: blur(22px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Scroll Reveal, Portfolio & Typeform Qualification Styles
+   ========================================================================== */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+
+.portfolio-card .portfolio-visual {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-card:hover .portfolio-visual {
+  transform: scale(1.05);
+}
+
+.portfolio-card.is-hidden {
+  display: none;
+}
+
+.qualif-step {
+  display: none;
+  animation: stepSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.qualif-step.is-active {
+  display: block;
+}
+
+@keyframes stepSlideIn {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.option-card {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.option-card:hover {
+  background: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.88);
+  transform: translateY(-2px);
+}
+
+.option-card.is-selected {
+  background: linear-gradient(160deg, #232428 0%, #151518 100%);
+  color: #ffffff;
+  border-color: rgba(255, 186, 82, 0.65);
+  box-shadow: 0 14px 30px -10px rgba(12, 12, 16, 0.38);
+}
+
+.option-card.is-selected .option-key-badge {
+  background: var(--signal-orange);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.option-card.is-selected .option-check {
+  background: var(--signal-orange);
+  border-color: var(--signal-orange);
+  color: #ffffff;
+}
+
+.studio-input {
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  color: var(--ink-primary);
+  transition: all 0.2s ease;
+}
+
+.studio-input::placeholder {
+  color: #6c6e74;
+}
+
+.studio-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.52);
+  border-color: #171719;
+  box-shadow: 0 0 0 3px rgba(23, 23, 25, 0.08);
+}
+
+.modal-backdrop {
+  background: rgba(14, 14, 17, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@media (max-width: 1023px) {
+  body {
+    background-attachment: scroll;
+  }
+  .hw-sculpture {
+    max-width: 420px;
+    transform: rotateY(-5deg) rotateX(3deg) rotateZ(-0.5deg);
+  }
+  .hw-side-module-right,
+  .hw-side-tab-left {
+    display: none;
+  }
+  .hw-outer-shell {
+    box-shadow:
+      8px 8px 0 -1px #111113,
+      10px 10px 0 0 rgba(255, 255, 255, 0.65),
+      13px 13px 0 1px #0b0b0d,
+      18px 26px 48px -10px rgba(10, 10, 14, 0.5),
+      inset 0 2px 3px rgba(255, 255, 255, 0.28),
+      inset -3px -6px 12px rgba(0, 0, 0, 0.85);
+  }
+}
+
+@media (max-width: 640px) {
+  .blueprint-grid::before {
+    background-size: 140px 140px;
+  }
+  .hw-sculpture {
+    max-width: 100%;
+    transform: none;
+  }
+  .hw-outer-shell {
+    border-radius: 28px;
+    padding: 12px 12px 0 12px;
+    box-shadow:
+      4px 5px 0 -1px #111113,
+      6px 7px 0 0 rgba(255, 255, 255, 0.55),
+      0 20px 40px -12px rgba(10, 10, 14, 0.48),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.26);
+  }
+  .hw-gunmetal-lid {
+    border-radius: 22px;
+    padding: 14px 12px 12px 12px;
+  }
+  .hw-crt-screen {
+    aspect-ratio: 16 / 11.5;
+  }
+  .matrix-key {
+    height: 46px;
+  }
+  .matrix-key-glyph {
+    font-size: 13px;
+  }
+  .hw-bottom-notch {
+    width: 66%;
+    height: 14px;
+  }
+  .gold-connector-pins {
+    width: 96px;
+  }
+}
+
+@media (max-width: 374px) {
+  .hero-headline {
+    font-size: 1.72rem;
+  }
+  .matrix-key {
+    height: 42px;
+  }
+}

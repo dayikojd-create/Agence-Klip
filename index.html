@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agence Klip, Studio de Motion Design et Vidéos Publicitaires à Québec</title>
+  <meta name="description" content="Agence Klip conçoit des animations 2D et 3D sur mesure, des publicités réseaux sociaux et des vidéos explicatives pour les PME du Québec." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono & Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            serif: ['"Instrument Serif"', 'serif']
+          },
+          colors: {
+            canvas: '#C6C7CA',
+            obsidian: {
+              950: '#0E0E10',
+              900: '#171719',
+              800: '#202124',
+              700: '#2C2D31'
+            },
+            signal: {
+              DEFAULT: '#F26A21',
+              deep: '#D95611',
+              amber: '#FFBA52'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- 1:1 Reference Architectural Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="blueprint-grid selection:bg-obsidian-900 selection:text-white">
+
+  <!-- ========================================================================
+       VUE A : PAGE PRINCIPALE (LANDING PAGE)
+       ======================================================================== -->
+  <div id="landing-view" class="min-h-screen flex flex-col">
+
+    <!-- 1. HEADER STICKY -->
+    <header class="sticky top-0 z-40 px-3 sm:px-8 pt-3.5 sm:pt-7">
+      <nav aria-label="Navigation principale" class="max-w-5xl mx-auto nav-reference-pill rounded-[15px] px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2.5 sm:gap-4">
+        <!-- Brand Logo: Geometric Prism Icon + Letter-by-Letter "Agence Klip" -->
+        <a href="#accueil" data-nav-home class="klip-brand-trigger group inline-flex items-center gap-2.5 focus:outline-none">
+          <svg class="w-6 h-6 text-obsidian-900 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M13.6 3.5L3.2 22.8H8.6L13.6 13.4V3.5Z" fill="currentColor"/>
+            <path d="M15.4 7.2L23.8 22.8H18.2L14.2 15.3L15.4 7.2Z" fill="currentColor"/>
+            <path d="M11.2 19.2L13.8 14.5L16.4 19.2L13.8 23.2L11.2 19.2Z" fill="currentColor" opacity="0.72"/>
+          </svg>
+          <span class="klip-brand-word font-display font-semibold text-[15.5px] sm:text-[16.5px] tracking-[-0.02em] text-obsidian-900" aria-label="Agence Klip">
+            <span class="klip-char" style="--char-index:0">A</span><span class="klip-char" style="--char-index:1">g</span><span class="klip-char" style="--char-index:2">e</span><span class="klip-char" style="--char-index:3">n</span><span class="klip-char" style="--char-index:4">c</span><span class="klip-char" style="--char-index:5">e</span><span class="klip-char is-space" style="--char-index:6">&nbsp;</span><span class="klip-char" style="--char-index:7">K</span><span class="klip-char" style="--char-index:8">l</span><span class="klip-char" style="--char-index:9">i</span><span class="klip-char" style="--char-index:10">p</span>
+          </span>
+        </a>
+
+        <!-- Center Minimal Links -->
+        <div class="hidden md:flex items-center gap-7 lg:gap-8 text-[13.5px] font-normal text-[#252629]">
+          <a href="#realisations" class="hover:text-black transition-colors py-1">Réalisations</a>
+          <a href="#services" class="hover:text-black transition-colors py-1">Services</a>
+          <a href="#processus" class="hover:text-black transition-colors py-1">Processus</a>
+          <a href="#forfaits" class="hover:text-black transition-colors py-1">Forfaits</a>
+        </div>
+
+        <!-- Right Tactile Obsidian CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-2">
+          <button type="button" data-open-qualif="" class="btn-obsidian rounded-[10px] px-3 sm:px-4.5 py-2 sm:py-2.5 text-xs sm:text-[13px] font-medium inline-flex items-center gap-1.5 sm:gap-2 group whitespace-nowrap">
+            <span class="hidden sm:inline">Démarrer un projet</span>
+            <span class="sm:hidden">Soumission</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10h11m0 0l-3.8-3.8M15.5 10l-3.8 3.8" />
+            </svg>
+          </button>
+
+          <button type="button" id="mobile-menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" class="md:hidden btn-frosted w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0">
+            <svg class="w-4.5 h-4.5 text-obsidian-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 nav-reference-pill rounded-2xl p-3.5 space-y-1.5">
+        <a href="#realisations" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-obsidian-900 hover:bg-white/30">Réalisations</a>
+        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-obsidian-900 hover:bg-white/30">Services</a>
+        <a href="#processus" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-obsidian-900 hover:bg-white/30">Processus</a>
+        <a href="#forfaits" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-obsidian-900 hover:bg-white/30">Forfaits</a>
+        <div class="pt-1.5 border-t border-white/40">
+          <button type="button" data-open-qualif="" class="mobile-nav-link btn-obsidian w-full rounded-xl py-2.5 px-4 text-sm font-medium inline-flex items-center justify-center gap-2">
+            <span>Démarrer un projet</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="accueil" class="flex-1">
+      <!-- 2. SECTION HERO (Sans faux avis, sans étoiles, sans tirets IA) -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-6 items-center">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-6 space-y-6">
+
+            <!-- Hairline Pill Badge with Signal Orange Dot -->
+            <div>
+              <div class="hairline-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full">
+                <span class="signal-dot" aria-hidden="true"></span>
+                <span class="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#2B2C30]">
+                  Agence de Motion Design à Québec
+                </span>
+              </div>
+            </div>
+
+            <!-- Sleek Medium-Weight H1 with 4-Element Geometric Icon & Muted Grey 3rd Line -->
+            <h1 class="hero-headline text-obsidian-900 pt-1">
+              <span class="inline-flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                <span>Transformez vos idées</span>
+                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-obsidian-900 inline-block transition-transform duration-500 hover:rotate-90 shrink-0" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                  <circle cx="9.5" cy="9.5" r="4.8" />
+                  <path d="M22.5 3.5L24.4 7.6L28.5 9.5L24.4 11.4L22.5 15.5L20.6 11.4L16.5 9.5L20.6 7.6L22.5 3.5Z" />
+                  <path d="M5 22.5C5 19.2 7.7 16.5 11 16.5H14V19.5C14 22.8 11.3 25.5 8 25.5H5V22.5Z" />
+                  <path d="M18 16.5H21C24.3 16.5 27 19.2 27 22.5V25.5H24C20.7 25.5 18 22.8 18 19.5V16.5Z" />
+                </svg>
+              </span>
+              <span class="block">en vidéos publicitaires</span>
+              <span class="block text-[#8E9095]">qui captent l'attention.</span>
+            </h1>
+
+            <!-- Clean Body Copy featuring Animated Letter-by-Letter "Agence Klip" -->
+            <p class="text-[14.5px] sm:text-[15px] leading-[1.65] text-[#4E5055] max-w-[500px]">
+              <span class="klip-brand-trigger inline-block font-semibold text-obsidian-900">
+                <span class="klip-brand-word" aria-label="Agence Klip">
+                  <span class="klip-char" style="--char-index:0">A</span><span class="klip-char" style="--char-index:1">g</span><span class="klip-char" style="--char-index:2">e</span><span class="klip-char" style="--char-index:3">n</span><span class="klip-char" style="--char-index:4">c</span><span class="klip-char" style="--char-index:5">e</span><span class="klip-char is-space" style="--char-index:6">&nbsp;</span><span class="klip-char" style="--char-index:7">K</span><span class="klip-char" style="--char-index:8">l</span><span class="klip-char" style="--char-index:9">i</span><span class="klip-char" style="--char-index:10">p</span>
+                </span>
+              </span>
+              conçoit des animations sur mesure et des publicités à fort taux de conversion pour propulser les entreprises d'ici.
+            </p>
+
+            <!-- Dual Matching-Height CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5 pt-1">
+              <button type="button" data-open-qualif="" class="btn-obsidian rounded-[12px] h-12 px-6 text-[13.5px] font-medium inline-flex items-center justify-center gap-2.5 group">
+                <span>Qualifier mon projet</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10h11m0 0l-3.8-3.8M15.5 10l-3.8 3.8" />
+                </svg>
+              </button>
+
+              <button type="button" data-open-showreel class="btn-frosted rounded-[12px] h-12 px-7 text-[13.5px] font-medium inline-flex items-center justify-center">
+                Voir notre Showreel
+              </button>
+            </div>
+
+            <!-- Bottom-Left Studio 3D Hardware Thumbnail + 3 Circular Hairline Social Icons -->
+            <div class="pt-5 flex flex-wrap items-center gap-6">
+              <button type="button" data-open-showreel aria-label="Ouvrir le Showreel vidéo" class="group relative w-[166px] h-[94px] rounded-[16px] overflow-hidden shadow-md border border-white/40 bg-[#2F3034] focus:outline-none">
+                <svg class="w-full h-full transition-transform duration-500 group-hover:scale-105" viewBox="0 0 166 94" fill="none" aria-hidden="true">
+                  <rect width="166" height="94" fill="url(#thumbWall)"/>
+                  <path d="M12 83L34 77H158V88H12V83Z" fill="#D5D6D9"/>
+                  <rect x="12" y="83" width="146" height="6" fill="#9A9CA1"/>
+                  <rect x="44" y="34" width="14" height="44" rx="2" fill="#8C6252"/>
+                  <line x1="47" y1="35" x2="47" y2="77" stroke="#D8B4A0" stroke-width="1.5"/>
+                  <line x1="51" y1="35" x2="51" y2="77" stroke="#D8B4A0" stroke-width="1.5"/>
+                  <line x1="55" y1="35" x2="55" y2="77" stroke="#D8B4A0" stroke-width="1.5"/>
+                  <rect x="57" y="32" width="66" height="47" rx="4" fill="url(#thumbMetal)" stroke="#525358" stroke-width="1"/>
+                  <rect x="64" y="37" width="16" height="9" rx="2" fill="#232428"/>
+                  <circle cx="109" cy="42" r="5" fill="#232428" stroke="#707277" stroke-width="1.2"/>
+                  <circle cx="73" cy="63" r="14" fill="#77B5D9" stroke="#2D3136" stroke-width="1.8"/>
+                  <circle cx="73" cy="63" r="2.2" fill="#1E2024"/>
+                  <circle cx="104" cy="63" r="14" fill="#8F685B" stroke="#2D3136" stroke-width="1.8"/>
+                  <circle cx="104" cy="63" r="10" stroke="#B68F81" stroke-width="1"/>
+                  <defs>
+                    <linearGradient id="thumbWall" x1="0" y1="0" x2="166" y2="94" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#3E4045"/>
+                      <stop offset="1" stop-color="#232428"/>
+                    </linearGradient>
+                    <linearGradient id="thumbMetal" x1="57" y1="32" x2="123" y2="79" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#D4D5D8"/>
+                      <stop offset="1" stop-color="#8A8C91"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="absolute top-2 left-2.5 px-1.5 py-0.5 rounded bg-black/50 backdrop-blur-sm font-mono-tech text-[8px] text-white/90 tracking-wider">
+                  <span id="mini-reel-caption">SHOWREEL</span>
+                </span>
+              </button>
+
+              <!-- 3 Circular Hairline Social Icons -->
+              <div class="flex items-center gap-2.5">
+                <a href="#realisations" aria-label="Réseaux sociaux Agence Klip" class="hairline-pill hover:bg-white/25 transition-colors w-10 h-10 rounded-full flex items-center justify-center text-obsidian-900">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                </a>
+                <a href="#realisations" aria-label="Instagram Agence Klip" class="hairline-pill hover:bg-white/25 transition-colors w-10 h-10 rounded-full flex items-center justify-center text-obsidian-900">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+                <a href="#forfaits" aria-label="LinkedIn Agence Klip" class="hairline-pill hover:bg-white/25 transition-colors w-10 h-10 rounded-full flex items-center justify-center text-obsidian-900 font-display font-bold text-[13px]">
+                  in
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Sculptural 3D Hardware Device -->
+          <div class="lg:col-span-6 relative flex items-center justify-center py-2 sm:py-4 lg:py-2">
+
+            <!-- Thin White HUD Corner Arrows around Device (Desktop/Tablet) -->
+            <svg class="hud-reticle hidden sm:block absolute top-2 left-8 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M17 17L7 7M7 7H15M7 7V15" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="hud-reticle hidden sm:block absolute -top-2 right-16 w-5 h-5" style="animation-delay:0.7s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M8 15L14 5L18 14" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="hud-reticle hidden sm:block absolute top-6 right-4 w-5 h-5" style="animation-delay:1.2s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M9 5H19V15" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="hud-reticle hidden sm:block absolute bottom-8 left-4 w-5 h-5" style="animation-delay:1.8s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M5 10V19H14" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="hud-reticle hidden sm:block absolute -bottom-2 left-14 w-5 h-5" style="animation-delay:2.2s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 6V17M7 14L12 18L17 14" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="hud-reticle hidden sm:block absolute -bottom-1 right-6 w-5 h-5" style="animation-delay:2.7s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M19 11V19H11" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Interactive 3D Hardware Sculpture -->
+            <div id="console-stage" class="hw-perspective w-full">
+              <div id="console-chassis" class="hw-sculpture">
+
+                <div class="hw-outer-shell">
+                  <div class="hw-side-module-right" aria-hidden="true">
+                    <span class="w-2 h-2 rounded-full bg-obsidian-900 block"></span>
+                  </div>
+
+                  <div class="hw-side-tab-left" aria-hidden="true">
+                    <span class="w-1.5 h-1.5 rounded-full bg-obsidian-900 block"></span>
+                  </div>
+
+                  <!-- Satin Gunmetal Anodized Flip Screen Lid -->
+                  <div id="console-lid" class="hw-gunmetal-lid">
+                    <div class="relative z-10 flex items-center justify-between mb-2 px-1">
+                      <span class="font-mono-tech italic text-[11px] tracking-[0.08em] text-white/70 drop-shadow-sm">
+                        STUDIO KLIP 01
+                      </span>
+                      <span class="w-2 h-2 rounded-full bg-[#151619] border border-white/30"></span>
+                    </div>
+
+                    <!-- Recessed CRT Pixel-Grid Motion Display -->
+                    <div class="hw-crt-screen crt-pixel-grid group cursor-pointer" data-open-showreel title="Cliquer pour lancer le Showreel 16:9">
+                      <canvas id="console-canvas" width="520" height="350" class="w-full h-full block"></canvas>
+
+                      <div class="absolute inset-0 p-3 sm:p-4 flex flex-col justify-between pointer-events-none">
+                        <div class="flex items-center justify-between gap-2">
+                          <span id="console-scene-badge" class="font-mono-tech text-[8.5px] sm:text-[9.5px] text-white/80 tracking-widest uppercase truncate">
+                            01 PUBS META ET TIKTOK
+                          </span>
+                          <span id="console-timecode" class="font-mono-tech text-[8.5px] sm:text-[9.5px] text-white/55 shrink-0">00:04:18</span>
+                        </div>
+
+                        <div class="my-auto">
+                          <div class="font-editorial tracking-[0.06em] text-white/90 text-base sm:text-[23px] leading-tight uppercase">
+                            AGENCE KLIP QUÉBEC
+                          </div>
+                          <div id="console-kinetic-top" class="font-editorial italic text-xl sm:text-[28px] leading-tight text-white/95 mt-0.5">
+                            Motion et Conversion
+                          </div>
+                          <div id="console-kinetic-sub" class="font-mono-tech text-[8.5px] sm:text-[10px] text-signal-amber mt-1 sm:mt-1.5 tracking-wider">
+                            ANIMATION SUR MESURE 60 FPS
+                          </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[8px] sm:text-[9px] font-mono-tech text-white/65">
+                          <span>SHOWREEL 16:9</span>
+                          <span>2D ET 3D</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Bottom Bezel Recessed Screws (No Stars) -->
+                    <div class="relative z-10 flex items-center justify-between mt-2.5 px-2">
+                      <span class="hw-torx-screw" aria-hidden="true">
+                        <span class="w-2 h-2 rounded-full border border-white/30 block"></span>
+                      </span>
+                      <span class="font-mono-tech text-[8px] tracking-[0.2em] text-white/45 uppercase">STUDIO MOTION QUÉBEC</span>
+                      <span class="hw-torx-screw" aria-hidden="true">
+                        <span class="w-2 h-2 rounded-full border border-white/30 block"></span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Lower Flush Touch-Matrix Keypad -->
+                  <div class="mt-3 flex items-center gap-2">
+                    <div class="hidden sm:flex flex-col items-center justify-center text-white/35 px-0.5">
+                      <span class="font-mono-tech text-[8px] [writing-mode:vertical-rl] rotate-180 tracking-[0.2em]">AGENCE KLIP</span>
+                    </div>
+
+                    <div id="console-keypad" class="hw-touch-matrix flex-1" role="group" aria-label="Matrice interactive du studio">
+                      <button type="button" class="matrix-key is-active-mode" data-scene="0">
+                        <span class="matrix-key-glyph">T</span>
+                        <span class="matrix-key-sub">Meta</span>
+                      </button>
+                      <button type="button" class="matrix-key" data-scene="1">
+                        <span class="matrix-key-glyph">a</span>
+                        <span class="matrix-key-sub">TikTok</span>
+                      </button>
+                      <button type="button" class="matrix-key" data-scene="2">
+                        <span class="matrix-key-glyph">2D</span>
+                        <span class="matrix-key-sub">Explic.</span>
+                      </button>
+                      <button type="button" class="matrix-key" data-scene="3">
+                        <span class="matrix-key-glyph">3D</span>
+                        <span class="matrix-key-sub">Marque</span>
+                      </button>
+
+                      <button type="button" class="matrix-key" data-action="flip">
+                        <span class="matrix-key-glyph">G</span>
+                        <span class="matrix-key-sub">Flip</span>
+                      </button>
+                      <button type="button" class="matrix-key" data-action="wave">
+                        <span class="matrix-key-glyph">K</span>
+                        <span class="matrix-key-sub">Logo</span>
+                      </button>
+                      <button type="button" class="matrix-key" data-open-showreel>
+                        <span class="matrix-key-glyph">9</span>
+                        <span class="matrix-key-sub">Reel</span>
+                      </button>
+                      <button type="button" class="matrix-key" data-open-qualif="">
+                        <span class="matrix-key-glyph">@</span>
+                        <span class="matrix-key-sub">Devis</span>
+                      </button>
+
+                      <button type="button" class="matrix-key" data-scene="0">
+                        <span class="matrix-key-glyph">j</span>
+                        <span class="matrix-key-sub">60fps</span>
+                      </button>
+                      <button type="button" class="matrix-key" data-scene="1">
+                        <span class="matrix-key-glyph">W</span>
+                        <span class="matrix-key-sub">9:16</span>
+                      </button>
+                      <button type="button" class="matrix-key" data-scene="2">
+                        <span class="matrix-key-glyph">7</span>
+                        <span class="matrix-key-sub">Audio</span>
+                      </button>
+                      <button type="button" class="matrix-key" data-scene="3">
+                        <span class="matrix-key-glyph">%</span>
+                        <span class="matrix-key-sub">4K</span>
+                      </button>
+                    </div>
+
+                    <div class="hidden sm:flex flex-col justify-end self-end pb-2 text-white/45 font-mono-tech text-xs">+</div>
+                  </div>
+
+                  <!-- Serial Barcode Strip + Recessed Bottom Gold Connector Pins -->
+                  <div class="mt-3 flex flex-col items-center">
+                    <div class="h-2.5 w-40 opacity-75" style="background: repeating-linear-gradient(90deg, #e5e7eb 0 2px, transparent 2px 4px, #e5e7eb 4px 5px, transparent 5px 8px, #e5e7eb 8px 11px, transparent 11px 13px);"></div>
+                    <div class="hw-bottom-notch">
+                      <div class="gold-connector-pins"></div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- LECTEUR VIDÉO SIMULÉ GRAND FORMAT (16:9) AVEC EFFET DE LUEUR -->
+        <div class="mt-14 lg:mt-24 reveal-up">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+            <div>
+              <span class="font-mono-tech text-[11px] uppercase tracking-[0.15em] text-[#4E5055]">SHOWREEL GRAND FORMAT 16:9</span>
+              <h2 class="font-display font-medium text-xl sm:text-2xl text-obsidian-900 tracking-tight mt-1">
+                Aperçu de nos animations sur mesure et publicités vidéo
+              </h2>
+            </div>
+            <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Chapitres du Showreel">
+              <button type="button" class="reel-chapter-btn btn-obsidian px-3.5 py-2 sm:py-1.5 rounded-lg font-mono-tech text-xs whitespace-nowrap shrink-0" data-reel-chapter="0">
+                01. Pubs Sociales
+              </button>
+              <button type="button" class="reel-chapter-btn btn-frosted px-3.5 py-2 sm:py-1.5 rounded-lg font-mono-tech text-xs whitespace-nowrap shrink-0" data-reel-chapter="1">
+                02. Vidéo Explicative
+              </button>
+              <button type="button" class="reel-chapter-btn btn-frosted px-3.5 py-2 sm:py-1.5 rounded-lg font-mono-tech text-xs whitespace-nowrap shrink-0" data-reel-chapter="2">
+                03. Identité 2D et 3D
+              </button>
+            </div>
+          </div>
+
+          <div class="showreel-glow-wrapper">
+            <div class="relative z-10 rounded-2xl sm:rounded-3xl p-2 sm:p-3.5 obsidian-card">
+              <div class="relative aspect-[4/3] sm:aspect-video w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#101114] border border-white/10">
+                <video
+                  id="hero-showreel-video"
+                  src="assets/Agence_Klip_video_demo.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                  class="w-full h-full object-cover cursor-pointer block"
+                  aria-label="Aperçu vidéo Agence Klip"
+                ></video>
+
+                <!-- Top Player HUD -->
+                <div class="absolute top-0 inset-x-0 p-3 sm:p-6 flex items-center justify-between gap-2 pointer-events-none bg-gradient-to-b from-black/60 to-transparent">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] sm:text-[11px] text-white truncate">
+                      <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-signal shrink-0"></span>
+                      <span class="truncate">SHOWREEL AGENCE KLIP</span>
+                    </span>
+                    <span id="widescreen-chapter-label" class="hidden md:inline-block font-mono-tech text-xs text-white/75 truncate">
+                      CHAPITRE 01 : CAPSULES PUBLICITAIRES META ET TIKTOK
+                    </span>
+                  </div>
+                  <button type="button" id="hero-video-sound-badge" class="pointer-events-auto font-mono-tech text-[10px] sm:text-xs text-white bg-black/55 hover:bg-signal transition-colors px-2.5 sm:px-3 py-1 rounded-full border border-white/20 shrink-0">
+                    CLIQUER POUR JOUER AVEC LE SON
+                  </button>
+                </div>
+
+                <!-- Bottom Scrubber & Controls -->
+                <div class="absolute bottom-0 inset-x-0 p-3 sm:p-5 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex flex-col gap-2">
+                  <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden cursor-pointer" id="widescreen-progress-track">
+                    <div id="widescreen-progress-bar" class="h-full bg-gradient-to-r from-signal to-signal-amber rounded-full transition-all duration-100" style="width: 0%"></div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-xs text-white/85">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <button type="button" id="widescreen-toggle-play" class="hover:text-white font-mono-tech inline-flex items-center gap-1.5 shrink-0 py-0.5">
+                        <span id="widescreen-play-label">PAUSE</span>
+                      </button>
+                      <button type="button" id="widescreen-toggle-mute" class="hover:text-signal-amber font-mono-tech inline-flex items-center gap-1.5 shrink-0 py-0.5">
+                        <span id="widescreen-mute-label">SON COUPÉ</span>
+                      </button>
+                      <span id="widescreen-caption" class="hidden sm:inline font-sans text-xs sm:text-sm text-white/90 truncate">
+                        Accroches visuelles dès les 3 premières secondes et textes animés
+                      </span>
+                    </div>
+                    <button type="button" data-open-showreel class="font-mono-tech text-[10.5px] sm:text-[11px] text-signal-amber hover:underline shrink-0 py-0.5">
+                      PLEIN ÉCRAN ↗
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. BANDEAU DE CONFIANCE (UNIQUEMENT MD CAR WASH ET AGENCE KLIP, ZÉRO FAUX CLIENT) -->
+      <section aria-label="Entreprises partenaires au Québec" class="border-y border-white/45 bg-white/10 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-9">
+          <p class="text-center font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#4E5055] mb-7">
+            Ils nous font confiance au Québec
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-12 sm:gap-20 opacity-80">
+            <!-- MD Car Wash -->
+            <div class="flex items-center gap-3 grayscale hover:grayscale-0 hover:opacity-100 transition-all text-[#1E1F23]">
+              <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="23" height="23" rx="6" stroke="currentColor" stroke-width="2"/>
+                <path d="M7.5 17.5L9.8 11.5H18.2L20.5 17.5H7.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                <circle cx="10.5" cy="17.8" r="1.6" fill="currentColor"/>
+                <circle cx="17.5" cy="17.8" r="1.6" fill="currentColor"/>
+              </svg>
+              <span class="font-display font-semibold text-lg tracking-tight">MD Car Wash</span>
+            </div>
+
+            <!-- Agence Klip -->
+            <div class="flex items-center gap-3 grayscale hover:grayscale-0 hover:opacity-100 transition-all text-[#1E1F23]">
+              <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M13.6 3.5L3.2 22.8H8.6L13.6 13.4V3.5Z" fill="currentColor"/>
+                <path d="M15.4 7.2L23.8 22.8H18.2L14.2 15.3L15.4 7.2Z" fill="currentColor"/>
+              </svg>
+              <span class="font-display font-semibold text-lg tracking-tight">Agence Klip</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SECTION PORTFOLIO / RÉALISATIONS (UNIQUEMENT MD CAR WASH, AGENCE KLIP ET DÉMOS STUDIO) -->
+      <section id="realisations" class="max-w-6xl mx-auto px-4 sm:px-8 py-20 lg:py-28">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+          <div>
+            <div class="hairline-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-4">
+              <span class="signal-dot"></span>
+              <span class="font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-obsidian-900">Portfolio et Réalisations</span>
+            </div>
+            <h2 class="section-headline text-3xl sm:text-4xl lg:text-[2.65rem] text-obsidian-900">
+              Des productions taillées pour
+              <span class="text-[#8E9095] block sm:inline">convertir au Québec.</span>
+            </h2>
+          </div>
+
+          <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Filtrer les réalisations">
+            <button type="button" class="portfolio-filter-btn btn-obsidian px-4 py-2.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0" data-filter="all">
+              Tout
+            </button>
+            <button type="button" class="portfolio-filter-btn btn-frosted px-4 py-2.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0" data-filter="social">
+              Pubs Réseaux Sociaux
+            </button>
+            <button type="button" class="portfolio-filter-btn btn-frosted px-4 py-2.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0" data-filter="explicative">
+              Vidéos Explicatives
+            </button>
+            <button type="button" class="portfolio-filter-btn btn-frosted px-4 py-2.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0" data-filter="branding">
+              Identité Animée
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Projects Grid (Authentic Clients & Studio Showcases, Zero Fake Friends or Fake Metrics) -->
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1: MD Car Wash Social Ad -->
+          <article class="portfolio-card glass-card rounded-3xl p-3.5 flex flex-col justify-between cursor-pointer group" data-category="social" data-project-title="Campagne publicitaire Meta et Reels pour MD Car Wash" data-project-client="MD Car Wash" data-project-kpi="Formats verticaux 9:16 et carrés optimisés pour mobile">
+            <div>
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-obsidian-900 mb-4">
+                <div class="portfolio-visual w-full h-full p-5 flex flex-col justify-between crt-pixel-grid bg-gradient-to-br from-[#23242A] via-[#151619] to-[#0C0C0E]">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-signal text-white font-mono-tech text-[10px]">9:16 META ADS</span>
+                    <span class="font-mono-tech text-[10px] text-white/50">00:25</span>
+                  </div>
+                  <div class="my-auto">
+                    <div class="inline-block px-2 py-0.5 rounded bg-white/10 font-mono-tech text-[9.5px] text-signal-amber mb-1.5">ACCROCHE 3 SEC.</div>
+                    <div class="font-display font-medium text-lg text-white leading-snug">Lavage et esthétique auto haute brillance</div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] font-mono-tech text-white/70">
+                    <span>MD CAR WASH</span>
+                    <span class="text-signal-amber">Aperçu ▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-1.5">
+                <div class="flex items-center justify-between text-xs text-[#55575D] mb-1">
+                  <span class="font-medium text-obsidian-900">MD Car Wash</span>
+                  <span class="font-mono-tech text-[10.5px]">Pubs Réseaux Sociaux</span>
+                </div>
+                <h3 class="font-display font-medium text-[17px] text-obsidian-900 group-hover:text-signal-deep transition-colors">
+                  Capsules publicitaires Meta et Instagram Reels
+                </h3>
+              </div>
+            </div>
+            <div class="px-1.5 pt-3 mt-3 border-t border-white/45 flex items-center justify-between text-xs">
+              <span class="text-[#4E5055]">Formats 9:16 et 1:1 prêts à diffuser</span>
+              <span class="w-7 h-7 rounded-full bg-obsidian-900 text-white inline-flex items-center justify-center">↗</span>
+            </div>
+          </article>
+
+          <!-- Project 2: MD Car Wash Service Presentation -->
+          <article class="portfolio-card glass-card rounded-3xl p-3.5 flex flex-col justify-between cursor-pointer group" data-category="explicative" data-project-title="Présentation vidéo des forfaits pour MD Car Wash" data-project-client="MD Car Wash" data-project-kpi="Présentation claire des services et prise de réservation">
+            <div>
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-obsidian-900 mb-4">
+                <div class="portfolio-visual w-full h-full p-5 flex flex-col justify-between crt-pixel-grid bg-gradient-to-br from-[#25272F] via-[#16171B] to-[#0D0E11]">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-white/15 text-white font-mono-tech text-[10px]">16:9 EXPLICATIVE</span>
+                    <span class="font-mono-tech text-[10px] text-white/50">00:45</span>
+                  </div>
+                  <div class="my-auto bg-white/5 border border-white/15 rounded-xl p-3">
+                    <div class="flex items-center gap-1.5 mb-2">
+                      <span class="w-2 h-2 rounded-full bg-signal"></span>
+                      <span class="w-2 h-2 rounded-full bg-signal-amber"></span>
+                      <span class="h-2 w-20 rounded bg-white/20 ml-1"></span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                      <div class="h-8 rounded bg-signal/25 border border-signal/40 flex items-center justify-center font-mono-tech text-[10px] text-signal-amber">FORFAITS</div>
+                      <div class="h-8 rounded bg-white/10"></div>
+                      <div class="h-8 rounded bg-white/10"></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] font-mono-tech text-white/70">
+                    <span>MD CAR WASH</span>
+                    <span class="text-signal-amber">Aperçu ▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-1.5">
+                <div class="flex items-center justify-between text-xs text-[#55575D] mb-1">
+                  <span class="font-medium text-obsidian-900">MD Car Wash</span>
+                  <span class="font-mono-tech text-[10.5px]">Vidéos Explicatives</span>
+                </div>
+                <h3 class="font-display font-medium text-[17px] text-obsidian-900 group-hover:text-signal-deep transition-colors">
+                  Présentation animée des forfaits et services
+                </h3>
+              </div>
+            </div>
+            <div class="px-1.5 pt-3 mt-3 border-t border-white/45 flex items-center justify-between text-xs">
+              <span class="text-[#4E5055]">Animation sur mesure et habillage sonore</span>
+              <span class="w-7 h-7 rounded-full bg-obsidian-900 text-white inline-flex items-center justify-center">↗</span>
+            </div>
+          </article>
+
+          <!-- Project 3: Agence Klip Branding -->
+          <article class="portfolio-card glass-card rounded-3xl p-3.5 flex flex-col justify-between cursor-pointer group" data-category="branding" data-project-title="Identité animée 2D et 3D pour Agence Klip" data-project-client="Agence Klip" data-project-kpi="Charte en mouvement, typographie cinétique et signature sonore">
+            <div>
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-obsidian-900 mb-4">
+                <div class="portfolio-visual w-full h-full p-5 flex flex-col justify-between crt-pixel-grid bg-gradient-to-br from-[#292A30] via-[#17181C] to-[#0E0E10]">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-white/15 text-white font-mono-tech text-[10px]">IDENTITÉ 2D ET 3D</span>
+                    <span class="font-mono-tech text-[10px] text-white/50">00:20</span>
+                  </div>
+                  <div class="my-auto flex items-center justify-center">
+                    <div class="w-16 h-16 rounded-2xl border border-signal-amber/70 bg-white/10 flex items-center justify-center rotate-6 group-hover:rotate-12 transition-transform">
+                      <span class="font-editorial italic text-3xl text-white">AK</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] font-mono-tech text-white/70">
+                    <span>AGENCE KLIP</span>
+                    <span class="text-signal-amber">Aperçu ▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-1.5">
+                <div class="flex items-center justify-between text-xs text-[#55575D] mb-1">
+                  <span class="font-medium text-obsidian-900">Agence Klip</span>
+                  <span class="font-mono-tech text-[10.5px]">Identité Animée</span>
+                </div>
+                <h3 class="font-display font-medium text-[17px] text-obsidian-900 group-hover:text-signal-deep transition-colors">
+                  Signature graphique animée et habillage studio
+                </h3>
+              </div>
+            </div>
+            <div class="px-1.5 pt-3 mt-3 border-t border-white/45 flex items-center justify-between text-xs">
+              <span class="text-[#4E5055]">Rendu 4K à 60 images par seconde</span>
+              <span class="w-7 h-7 rounded-full bg-obsidian-900 text-white inline-flex items-center justify-center">↗</span>
+            </div>
+          </article>
+
+          <!-- Project 4: Agence Klip TikTok / Shorts Showcase -->
+          <article class="portfolio-card glass-card rounded-3xl p-3.5 flex flex-col justify-between cursor-pointer group" data-category="social" data-project-title="Démonstration TikTok et Reels par Agence Klip" data-project-client="Agence Klip" data-project-kpi="Rythme dynamique, textes cinétiques et appel à l'action clair">
+            <div>
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-obsidian-900 mb-4">
+                <div class="portfolio-visual w-full h-full p-5 flex flex-col justify-between crt-pixel-grid bg-gradient-to-br from-[#202523] via-[#141719] to-[#0D0E10]">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-signal text-white font-mono-tech text-[10px]">TIKTOK ET SHORTS</span>
+                    <span class="font-mono-tech text-[10px] text-white/50">00:18</span>
+                  </div>
+                  <div class="my-auto">
+                    <div class="font-editorial italic text-2xl text-signal-amber">Animation Verticale</div>
+                    <div class="font-sans text-xs text-white/75 mt-1">Textes cinétiques et rythme publicitaire rapide</div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] font-mono-tech text-white/70">
+                    <span>DÉMO STUDIO</span>
+                    <span class="text-signal-amber">Aperçu ▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-1.5">
+                <div class="flex items-center justify-between text-xs text-[#55575D] mb-1">
+                  <span class="font-medium text-obsidian-900">Agence Klip</span>
+                  <span class="font-mono-tech text-[10.5px]">Pubs Réseaux Sociaux</span>
+                </div>
+                <h3 class="font-display font-medium text-[17px] text-obsidian-900 group-hover:text-signal-deep transition-colors">
+                  Capsules verticales TikTok et YouTube Shorts
+                </h3>
+              </div>
+            </div>
+            <div class="px-1.5 pt-3 mt-3 border-t border-white/45 flex items-center justify-between text-xs">
+              <span class="text-[#4E5055]">Conçu pour capter l'attention mobile</span>
+              <span class="w-7 h-7 rounded-full bg-obsidian-900 text-white inline-flex items-center justify-center">↗</span>
+            </div>
+          </article>
+
+          <!-- Project 5: Agence Klip Explainer Demo -->
+          <article class="portfolio-card glass-card rounded-3xl p-3.5 flex flex-col justify-between cursor-pointer group" data-category="explicative" data-project-title="Capsule explicative pour page de vente par Agence Klip" data-project-client="Agence Klip" data-project-kpi="Narration claire, voix hors champ québécoise et visuels sur mesure">
+            <div>
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-obsidian-900 mb-4">
+                <div class="portfolio-visual w-full h-full p-5 flex flex-col justify-between crt-pixel-grid bg-gradient-to-br from-[#262321] via-[#151517] to-[#0B0B0D]">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-white/15 text-white font-mono-tech text-[10px]">PAGE DE VENTE</span>
+                    <span class="font-mono-tech text-[10px] text-white/50">00:55</span>
+                  </div>
+                  <div class="my-auto space-y-1.5">
+                    <span class="px-2 py-0.5 rounded bg-signal/25 text-signal-amber font-mono-tech text-[10px]">VOIX QUÉBÉCOISE</span>
+                    <div class="font-display font-medium text-lg text-white">Expliquer une offre PME en moins d'une minute</div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] font-mono-tech text-white/70">
+                    <span>DÉMO STUDIO</span>
+                    <span class="text-signal-amber">Aperçu ▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-1.5">
+                <div class="flex items-center justify-between text-xs text-[#55575D] mb-1">
+                  <span class="font-medium text-obsidian-900">Agence Klip</span>
+                  <span class="font-mono-tech text-[10.5px]">Vidéos Explicatives</span>
+                </div>
+                <h3 class="font-display font-medium text-[17px] text-obsidian-900 group-hover:text-signal-deep transition-colors">
+                  Vidéo explicative pour site web d'entreprise
+                </h3>
+              </div>
+            </div>
+            <div class="px-1.5 pt-3 mt-3 border-t border-white/45 flex items-center justify-between text-xs">
+              <span class="text-[#4E5055]">Scénario, voix et mixage inclus</span>
+              <span class="w-7 h-7 rounded-full bg-obsidian-900 text-white inline-flex items-center justify-center">↗</span>
+            </div>
+          </article>
+
+          <!-- Project 6: Agence Klip Web & UI Motion -->
+          <article class="portfolio-card glass-card rounded-3xl p-3.5 flex flex-col justify-between cursor-pointer group" data-category="branding" data-project-title="Animations vectorielles et interface interactive par Agence Klip" data-project-client="Agence Klip" data-project-kpi="Animations fluides intégrées aux pages d'accueil et pages de vente">
+            <div>
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-obsidian-900 mb-4">
+                <div class="portfolio-visual w-full h-full p-5 flex flex-col justify-between crt-pixel-grid bg-gradient-to-br from-[#232429] via-[#141518] to-[#0A0A0C]">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-white/15 text-white font-mono-tech text-[10px]">ANIMATION WEB</span>
+                    <span class="font-mono-tech text-[10px] text-white/50">60 FPS</span>
+                  </div>
+                  <div class="my-auto flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-signal flex items-center justify-center font-display font-semibold text-white text-lg">K</div>
+                    <div>
+                      <div class="font-display font-medium text-white text-base">Interfaces en mouvement</div>
+                      <div class="font-mono-tech text-[10px] text-white/60">Intros, logos et éléments interactifs</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] font-mono-tech text-white/70">
+                    <span>AGENCE KLIP</span>
+                    <span class="text-signal-amber">Aperçu ▶</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-1.5">
+                <div class="flex items-center justify-between text-xs text-[#55575D] mb-1">
+                  <span class="font-medium text-obsidian-900">Agence Klip</span>
+                  <span class="font-mono-tech text-[10.5px]">Identité Animée</span>
+                </div>
+                <h3 class="font-display font-medium text-[17px] text-obsidian-900 group-hover:text-signal-deep transition-colors">
+                  Animations d'interface et logos dynamiques
+                </h3>
+              </div>
+            </div>
+            <div class="px-1.5 pt-3 mt-3 border-t border-white/45 flex items-center justify-between text-xs">
+              <span class="text-[#4E5055]">Optimisé pour le web et la vidéo</span>
+              <span class="w-7 h-7 rounded-full bg-obsidian-900 text-white inline-flex items-center justify-center">↗</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. SECTION SERVICES (BENTO GRID) -->
+      <section id="services" class="max-w-6xl mx-auto px-4 sm:px-8 py-16 lg:py-24">
+        <div class="max-w-2xl mb-12 reveal-up">
+          <div class="hairline-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-4">
+            <span class="w-2 h-2 rounded-full bg-obsidian-900"></span>
+            <span class="font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-obsidian-900">Services livrés au forfait</span>
+          </div>
+          <h2 class="section-headline text-3xl sm:text-4xl lg:text-[2.65rem] text-obsidian-900">
+            Conçu pour transformer
+            <span class="text-[#8E9095]">l'attention en clients.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          <!-- Bento 1 -->
+          <div class="lg:col-span-7 obsidian-card rounded-3xl p-5 sm:p-8 lg:p-9 flex flex-col justify-between reveal-up">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-6">
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono-tech text-[10.5px] text-signal-amber uppercase tracking-wider">
+                01 PUBLICITÉS VIDÉO
+              </span>
+              <div class="flex items-center gap-1.5 font-mono-tech text-[10.5px] text-white/60">
+                <span class="px-2 py-0.5 rounded bg-white/10">9:16</span>
+                <span class="px-2 py-0.5 rounded bg-white/10">1:1</span>
+                <span class="px-2 py-0.5 rounded bg-white/10">16:9</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-display font-medium text-xl sm:text-[1.75rem] text-white mb-3">
+                Publicités Vidéo (Meta, TikTok, YouTube Ads)
+              </h3>
+              <p class="text-sm sm:text-[15px] text-white/75 leading-relaxed max-w-xl">
+                Capsules de 15 à 30 secondes calibrées pour stopper le défilement dès les 3 premières secondes. Scénario persuasif, textes animés et appels à l'action orientés demandes de soumission.
+              </p>
+            </div>
+            <div class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                <div class="font-mono-tech text-[10px] text-signal-amber mb-1">META ADS</div>
+                <div class="text-xs text-white/85">Accroche visuelle forte</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                <div class="font-mono-tech text-[10px] text-signal-amber mb-1">TIKTOK ET REELS</div>
+                <div class="text-xs text-white/85">Rythme et textes animés</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                <div class="font-mono-tech text-[10px] text-signal-amber mb-1">YOUTUBE ADS</div>
+                <div class="text-xs text-white/85">Format 16:9 haute rétention</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 2 -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-8 lg:p-9 flex flex-col justify-between reveal-up reveal-delay-1">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="hairline-pill px-3 py-1 rounded-full font-mono-tech text-[10.5px] text-obsidian-900 uppercase tracking-wider">
+                  02 CLARTÉ ET VENTE
+                </span>
+                <span class="font-mono-tech text-xs text-[#4E5055]">45 À 60 SEC.</span>
+              </div>
+              <h3 class="font-display font-medium text-2xl text-obsidian-900 mb-3">
+                Vidéos Explicatives
+              </h3>
+              <p class="text-sm sm:text-[15px] text-[#4E5055] leading-relaxed">
+                Présentez votre service ou logiciel clairement en moins d'une minute. Scénario orienté conversion, voix hors champ québécoise professionnelle, animation sur mesure et habillage sonore complet.
+              </p>
+            </div>
+            <div class="mt-8 rounded-2xl bg-obsidian-900 text-white p-4 flex items-center justify-between">
+              <div>
+                <div class="font-mono-tech text-[10px] text-signal-amber uppercase">Voix hors champ d'ici</div>
+                <div class="text-xs text-white/80 mt-0.5">Français québécois naturel</div>
+              </div>
+              <div class="flex items-end gap-1 h-5" aria-hidden="true">
+                <span class="w-1 bg-signal h-3 rounded-full animate-pulse"></span>
+                <span class="w-1 bg-signal-amber h-5 rounded-full animate-pulse" style="animation-delay:120ms"></span>
+                <span class="w-1 bg-white h-3.5 rounded-full animate-pulse" style="animation-delay:240ms"></span>
+                <span class="w-1 bg-signal h-4.5 rounded-full animate-pulse" style="animation-delay:360ms"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 3 -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-8 lg:p-9 flex flex-col justify-between reveal-up">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="hairline-pill px-3 py-1 rounded-full font-mono-tech text-[10.5px] text-obsidian-900 uppercase tracking-wider">
+                  03 BRANDING ANIMÉ
+                </span>
+                <span class="font-mono-tech text-xs text-[#4E5055]">2D ET 3D</span>
+              </div>
+              <h3 class="font-display font-medium text-2xl text-obsidian-900 mb-3">
+                Motion Design et Branding
+              </h3>
+              <p class="text-sm sm:text-[15px] text-[#4E5055] leading-relaxed">
+                Faites rayonner votre marque grâce à un logo animé, un habillage vidéo signature, de la typographie cinétique et des animations d'interface fluides pour votre site web.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t border-white/50 flex flex-wrap gap-2">
+              <span class="hairline-pill px-3 py-1 rounded-lg text-xs font-medium text-obsidian-900">Logo animé</span>
+              <span class="hairline-pill px-3 py-1 rounded-lg text-xs font-medium text-obsidian-900">Animation 2D et 3D</span>
+              <span class="hairline-pill px-3 py-1 rounded-lg text-xs font-medium text-obsidian-900">Motion Web</span>
+            </div>
+          </div>
+
+          <!-- Bento 4 -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-8 lg:p-9 flex flex-col justify-between reveal-up reveal-delay-1">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="px-3 py-1 rounded-full bg-obsidian-900 text-white font-mono-tech text-[10.5px] uppercase tracking-wider">
+                04 WEB ET MOTION
+              </span>
+              <span class="font-mono-tech text-xs text-[#4E5055]">LOI 96 ET LOI 25</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-7">
+                <h3 class="font-display font-medium text-2xl sm:text-[1.7rem] text-obsidian-900 mb-3">
+                  Pages d'atterrissage haute conversion
+                </h3>
+                <p class="text-sm sm:text-[15px] text-[#4E5055] leading-relaxed">
+                  Maximisez le rendement de vos campagnes vidéo avec une page dédiée rapide intégrant votre animation, votre offre claire et une demande de soumission en 3 clics.
+                </p>
+              </div>
+              <div class="md:col-span-5 rounded-2xl bg-obsidian-900 p-4 text-white border border-white/15">
+                <div class="font-mono-tech text-[10px] text-signal-amber mb-2">PARCOURS CLIENT</div>
+                <div class="space-y-2 text-xs">
+                  <div class="flex items-center justify-between py-1 border-b border-white/10">
+                    <span class="text-white/70">1. Pub Motion</span>
+                    <span class="font-mono-tech">Attention</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1 border-b border-white/10">
+                    <span class="text-white/70">2. Page dédiée</span>
+                    <span class="font-mono-tech">Clarté</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1">
+                    <span class="text-signal-amber">3. Résultat</span>
+                    <span class="font-mono-tech text-signal-amber">Demandes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SECTION PROCESSUS EN 4 ÉTAPES -->
+      <section id="processus" class="max-w-6xl mx-auto px-4 sm:px-8 py-16 lg:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+          <div>
+            <div class="hairline-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-4">
+              <span class="signal-dot"></span>
+              <span class="font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-obsidian-900">Processus en 4 étapes</span>
+            </div>
+            <h2 class="section-headline text-3xl sm:text-4xl lg:text-[2.65rem] text-obsidian-900">
+              Une production fluide,
+              <span class="text-[#8E9095]">zéro friction.</span>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-[15px] text-[#4E5055] max-w-md">
+            Chaque étape est validée avec vous, incluant 2 rondes de révisions complètes à chaque projet.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-900 text-white font-mono-tech text-xs font-medium flex items-center justify-center">01</span>
+                <span class="font-mono-tech text-[11px] text-[#4E5055]">ÉTAPE 01 →</span>
+              </div>
+              <h3 class="font-display font-medium text-lg text-obsidian-900 mb-2">Stratégie et Script</h3>
+              <p class="text-sm text-[#4E5055] leading-relaxed">
+                Analyse de votre clientèle québécoise, définition de l'accroche et écriture d'un scénario orienté conversion.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/45 font-mono-tech text-[10.5px] text-obsidian-900">
+              Script et angle validés
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up reveal-delay-1">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-900 text-white font-mono-tech text-xs font-medium flex items-center justify-center">02</span>
+                <span class="font-mono-tech text-[11px] text-[#4E5055]">ÉTAPE 02 →</span>
+              </div>
+              <h3 class="font-display font-medium text-lg text-obsidian-900 mb-2">Storyboard et Direction artistique</h3>
+              <p class="text-sm text-[#4E5055] leading-relaxed">
+                Scénarimage illustré scène par scène et maquettes haute finition fidèles à votre identité visuelle.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/45 font-mono-tech text-[10.5px] text-obsidian-900">
+              Planches visuelles sur mesure
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up reveal-delay-2">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-900 text-white font-mono-tech text-xs font-medium flex items-center justify-center">03</span>
+                <span class="font-mono-tech text-[11px] text-[#4E5055]">ÉTAPE 03 →</span>
+              </div>
+              <h3 class="font-display font-medium text-lg text-obsidian-900 mb-2">Animation et Sound Design</h3>
+              <p class="text-sm text-[#4E5055] leading-relaxed">
+                Animation 2D et 3D dynamique, voix hors champ professionnelle, musique mixée et effets sonores.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/45 font-mono-tech text-[10.5px] text-obsidian-900">
+              Montage animé et mix audio
+            </div>
+          </div>
+
+          <div class="obsidian-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-up reveal-delay-3">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-xl bg-signal text-white font-mono-tech text-xs font-medium flex items-center justify-center">04</span>
+                <span class="font-mono-tech text-[11px] text-signal-amber">PRÊT À LANCER</span>
+              </div>
+              <h3 class="font-display font-medium text-lg text-white mb-2">Livraison tous formats</h3>
+              <p class="text-sm text-white/75 leading-relaxed">
+                Fichiers finaux optimisés en 16:9, 9:16 et 1:1 avec versions titrées, prêts pour vos campagnes et votre site web.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/15 font-mono-tech text-[10.5px] text-signal-amber">
+              Masters HD et 4K adaptés
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SECTION FORFAITS (SANS PRIX CHIFFRÉS, SUR SOUMISSION UNIQUEMENT, SANS ÉTOILES) -->
+      <section id="forfaits" class="max-w-6xl mx-auto px-4 sm:px-8 py-16 lg:py-28">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+          <div class="hairline-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-4">
+            <span class="signal-dot"></span>
+            <span class="font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-obsidian-900">Forfaits clés en main sur soumission</span>
+          </div>
+          <h2 class="section-headline text-3xl sm:text-4xl lg:text-[2.65rem] text-obsidian-900">
+            Des forfaits adaptés à
+            <span class="text-[#8E9095] block">vos objectifs d'affaires.</span>
+          </h2>
+          <p class="text-sm sm:text-[15px] text-[#4E5055] mt-3">
+            Tarification fixe par livrable sur soumission, sans aucune facturation à l'heure.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Forfait 1 -->
+          <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal-up">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#4E5055]">01 PUBS SOCIALES</span>
+                <span class="hairline-pill px-2.5 py-1 rounded-full text-[11px] font-medium text-obsidian-900">Sur soumission</span>
+              </div>
+              <h3 class="font-display font-semibold text-2xl text-obsidian-900">Forfait Lancement</h3>
+              <p class="font-medium text-sm text-signal-deep mt-0.5 mb-4">Pubs Sociales (Meta, TikTok et Reels)</p>
+              <p class="text-sm text-[#4E5055] leading-relaxed mb-6">
+                Pour capter l'attention sur les réseaux sociaux et générer rapidement des demandes locales.
+              </p>
+              <ul class="space-y-3 text-sm text-obsidian-900 border-t border-white/50 pt-6">
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-obsidian-900 text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Capsules publicitaires courtes (15 à 30 s)</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-obsidian-900 text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Accroches visuelles 3 premières secondes</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-obsidian-900 text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Textes dynamiques et habillage sonore</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-obsidian-900 text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Formats 9:16 et 1:1 avec 2 rondes de révisions</span></li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4">
+              <button type="button" data-open-qualif="Forfait Lancement (Pubs Sociales)" class="btn-frosted w-full rounded-xl py-3.5 px-5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 group">
+                <span>Demander une soumission</span>
+                <span class="transition-transform group-hover:translate-x-1">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Forfait 2 (Le plus populaire, sans étoile) -->
+          <div class="obsidian-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative lg:-translate-y-3 reveal-up reveal-delay-1">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-signal text-white font-mono-tech text-[10px] uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  Le plus populaire
+                </span>
+                <span class="font-mono-tech text-xs text-white/60">Sur soumission</span>
+              </div>
+              <h3 class="font-display font-semibold text-2xl text-white">Forfait Croissance</h3>
+              <p class="font-medium text-sm text-signal-amber mt-0.5 mb-4">Vidéo Explicative Haute Conversion</p>
+              <p class="text-sm text-white/75 leading-relaxed mb-6">
+                Expliquez clairement votre service en 45 à 60 secondes sur votre site web pour multiplier vos conversions.
+              </p>
+              <ul class="space-y-3 text-sm text-white/90 border-t border-white/15 pt-6">
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-signal text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Script orienté conversion et scénarimage sur mesure</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-signal text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Animation Motion Design 2D et 3D (45 à 60 s)</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-signal text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Voix hors champ professionnelle québécoise</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-signal text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Mixage musical, effets sonores et 2 révisions</span></li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4">
+              <button type="button" data-open-qualif="Forfait Croissance (Vidéo Explicative)" class="w-full rounded-xl py-3.5 px-5 text-[13.5px] font-semibold bg-white text-obsidian-900 hover:bg-signal hover:text-white transition-all duration-200 inline-flex items-center justify-center gap-2 group">
+                <span>Demander une soumission</span>
+                <span class="transition-transform group-hover:translate-x-1">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Forfait 3 -->
+          <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal-up reveal-delay-2">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#4E5055]">03 SUR MESURE</span>
+                <span class="hairline-pill px-2.5 py-1 rounded-full text-[11px] font-medium text-obsidian-900">Clé en main</span>
+              </div>
+              <h3 class="font-display font-semibold text-2xl text-obsidian-900">Forfait Campagne 360°</h3>
+              <p class="font-medium text-sm text-signal-deep mt-0.5 mb-4">Vidéo, Pubs Sociales et Page dédiée</p>
+              <p class="text-sm text-[#4E5055] leading-relaxed mb-6">
+                L'arsenal complet d'acquisition : vidéo explicative principale, déclinaisons publicitaires et page de vente.
+              </p>
+              <ul class="space-y-3 text-sm text-obsidian-900 border-t border-white/50 pt-6">
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-obsidian-900 text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Vidéo principale et capsules publicitaires sociales</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-obsidian-900 text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Direction artistique 2D et 3D avec identité animée</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-obsidian-900 text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Page d'atterrissage haute conversion (Loi 96 et 25)</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-obsidian-900 text-white text-[10px] inline-flex items-center justify-center shrink-0 mt-0.5">✓</span><span>Exports complets tous formats et accompagnement</span></li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4">
+              <button type="button" data-open-qualif="Forfait Campagne 360° (Sur mesure)" class="btn-frosted w-full rounded-xl py-3.5 px-5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 group">
+                <span>Demander une soumission</span>
+                <span class="transition-transform group-hover:translate-x-1">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-8 pb-20">
+        <div class="obsidian-card rounded-[2rem] p-8 sm:p-12 relative overflow-hidden">
+          <div class="absolute inset-0 crt-pixel-grid opacity-40 pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div class="max-w-xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 font-mono-tech text-[11px] text-signal-amber mb-4">
+                <span class="w-2 h-2 rounded-full bg-signal"></span>
+                PRÊT À PROPULSER VOTRE ENTREPRISE ?
+              </span>
+              <h2 class="font-display font-medium text-2xl sm:text-4xl text-white tracking-tight">
+                Qualifiez votre projet vidéo en 4 étapes rapides.
+              </h2>
+              <p class="text-sm sm:text-[15px] text-white/70 mt-2.5">
+                Recevez une proposition claire et adaptée à vos objectifs partout au Québec.
+              </p>
+            </div>
+            <button type="button" data-open-qualif="" class="px-6 py-3.5 rounded-xl bg-white text-obsidian-900 hover:bg-signal hover:text-white font-medium text-sm transition-all inline-flex items-center gap-2.5 shrink-0 group">
+              <span>Qualifier mon projet</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER AVEC GRAND LOGO ANIMÉ LETTRE PAR LETTRE -->
+    <footer class="border-t border-white/50 bg-white/10 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 py-12 lg:py-16">
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 pb-10 border-b border-black/10">
+          <div>
+            <p class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#4E5055] mb-2">
+              Studio de Motion Design à Québec
+            </p>
+            <a href="#accueil" class="klip-brand-trigger inline-block focus:outline-none">
+              <span class="klip-brand-word font-display font-semibold text-[2.15rem] sm:text-6xl lg:text-7xl tracking-tighter text-obsidian-900" aria-label="Agence Klip">
+                <span class="klip-char" style="--char-index:0">A</span><span class="klip-char" style="--char-index:1">g</span><span class="klip-char" style="--char-index:2">e</span><span class="klip-char" style="--char-index:3">n</span><span class="klip-char" style="--char-index:4">c</span><span class="klip-char" style="--char-index:5">e</span><span class="klip-char is-space" style="--char-index:6">&nbsp;</span><span class="klip-char" style="--char-index:7">K</span><span class="klip-char" style="--char-index:8">l</span><span class="klip-char" style="--char-index:9">i</span><span class="klip-char" style="--char-index:10">p</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-6 text-[13.5px] font-medium text-[#2E2F33]">
+            <a href="#realisations" class="hover:text-black">Réalisations</a>
+            <a href="#services" class="hover:text-black">Services</a>
+            <a href="#processus" class="hover:text-black">Processus</a>
+            <a href="#forfaits" class="hover:text-black">Forfaits</a>
+            <button type="button" data-open-qualif="" class="font-semibold text-signal-deep hover:underline">Soumission →</button>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#4E5055]">
+          <p>© 2026 Agence Klip, Québec. Tous droits réservés.</p>
+          <p class="font-mono-tech text-[11px]">Conformité Loi 96 et Loi 25</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       VUE B : PAGE DÉDIÉE DE QUALIFICATION DES PROSPECTS (#soumission)
+       ======================================================================== -->
+  <section id="qualification-view" aria-label="Qualification de projet Agence Klip" class="hidden min-h-screen flex-col justify-between px-3 sm:px-8 py-4 sm:py-7">
+    <div class="max-w-4xl w-full mx-auto">
+      <div class="nav-reference-pill rounded-[15px] px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+        <button type="button" data-close-qualif class="klip-brand-trigger inline-flex items-center gap-2 text-left focus:outline-none">
+          <svg class="w-5 h-5 text-obsidian-900 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M13.6 3.5L3.2 22.8H8.6L13.6 13.4V3.5Z" fill="currentColor"/>
+            <path d="M15.4 7.2L23.8 22.8H18.2L14.2 15.3L15.4 7.2Z" fill="currentColor"/>
+          </svg>
+          <span class="klip-brand-word font-display font-semibold text-[15px] sm:text-base tracking-[-0.02em] text-obsidian-900" aria-label="Agence Klip">
+            <span class="klip-char" style="--char-index:0">A</span><span class="klip-char" style="--char-index:1">g</span><span class="klip-char" style="--char-index:2">e</span><span class="klip-char" style="--char-index:3">n</span><span class="klip-char" style="--char-index:4">c</span><span class="klip-char" style="--char-index:5">e</span><span class="klip-char is-space" style="--char-index:6">&nbsp;</span><span class="klip-char" style="--char-index:7">K</span><span class="klip-char" style="--char-index:8">l</span><span class="klip-char" style="--char-index:9">i</span><span class="klip-char" style="--char-index:10">p</span>
+          </span>
+        </button>
+
+        <div id="qualif-step-indicator" class="hairline-pill font-mono-tech text-[11px] sm:text-xs font-medium text-obsidian-900 px-2.5 sm:px-3 py-1 rounded-full whitespace-nowrap">
+          Étape 1 sur 5
+        </div>
+
+        <button type="button" data-close-qualif class="btn-frosted rounded-[10px] px-2.5 sm:px-3.5 py-2 text-xs sm:text-[13px] font-medium inline-flex items-center gap-1 whitespace-nowrap">
+          <span class="sm:hidden">← Accueil</span>
+          <span class="hidden sm:inline">← Retour à l'accueil</span>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <div class="w-full h-1.5 rounded-full bg-white/40 overflow-hidden">
+          <div id="qualif-progress-bar" class="h-full bg-obsidian-900 transition-all duration-500 ease-out rounded-full" style="width: 20%"></div>
+        </div>
+
+        <div id="selected-package-banner" class="hidden flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-obsidian-900 text-white text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-signal shrink-0"></span>
+            <span class="font-mono-tech uppercase text-white/70">Forfait présélectionné :</span>
+            <strong id="selected-package-name" class="font-medium text-signal-amber"></strong>
+          </div>
+          <button type="button" id="clear-package-btn" class="text-white/60 hover:text-white font-mono-tech text-[11px]">Retirer ×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Questionnaire Form -->
+    <div class="max-w-3xl w-full mx-auto my-6 sm:my-8 flex-1 flex flex-col justify-center">
+      <form id="qualification-form" novalidate class="glass-card rounded-3xl sm:rounded-[2rem] p-5 sm:p-10 lg:p-12">
+
+        <!-- ÉTAPE 1 -->
+        <div class="qualif-step is-active" data-step="1">
+          <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
+            QUESTION 01 SUR 04 (CHOIX MULTIPLES)
+          </div>
+          <h1 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
+            1. Quel est l'objectif principal de la vidéo et où sera-t-elle diffusée ?
+          </h1>
+
+          <div class="grid grid-cols-1 gap-3" id="step1-options">
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-multi-option="Publicité réseaux sociaux (Meta, Facebook et Instagram)">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">A</span>
+                <span class="font-medium text-sm sm:text-[15px]">Publicité réseaux sociaux (Meta, Facebook et Instagram)</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-md border border-black/25 flex items-center justify-center text-xs shrink-0">✓</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-multi-option="Publicité TikTok, Reels et Shorts">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
+                <span class="font-medium text-sm sm:text-[15px]">Publicité TikTok, Reels et Shorts</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-md border border-black/25 flex items-center justify-center text-xs shrink-0">✓</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-multi-option="Vidéo explicative pour site web ou page de vente">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">C</span>
+                <span class="font-medium text-sm sm:text-[15px]">Vidéo explicative pour site web ou page de vente</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-md border border-black/25 flex items-center justify-center text-xs shrink-0">✓</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-multi-option="Publicité YouTube Ads ou Télé connectée">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">D</span>
+                <span class="font-medium text-sm sm:text-[15px]">Publicité YouTube Ads ou Télé connectée</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-md border border-black/25 flex items-center justify-center text-xs shrink-0">✓</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-multi-option="Présentation d'entreprise et Branding animé">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">E</span>
+                <span class="font-medium text-sm sm:text-[15px]">Présentation d'entreprise et Branding animé</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-md border border-black/25 flex items-center justify-center text-xs shrink-0">✓</span>
+            </button>
+          </div>
+
+          <div class="mt-5">
+            <label for="objectif-precision" class="block text-xs font-medium text-[#4E5055] mb-1.5">
+              Complément d'objectif (optionnel)
+            </label>
+            <input
+              type="text"
+              id="objectif-precision"
+              class="studio-input w-full rounded-xl px-4 py-3 text-sm"
+              placeholder="Précisez votre objectif (ex: générer des appels, vendre un service, notoriété)..."
+            />
+          </div>
+        </div>
+
+        <!-- ÉTAPE 2 -->
+        <div class="qualif-step" data-step="2">
+          <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
+            QUESTION 02 SUR 04 (CHOIX UNIQUE)
+          </div>
+          <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
+            2. Avez-vous déjà le scénario (script), la voix hors champ et votre charte graphique, ou partons-nous de zéro ?
+          </h2>
+
+          <div class="grid grid-cols-1 gap-3" data-single-group="materiel">
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="Nous partons complètement de zéro (besoin d'aide pour tout)">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">A</span>
+                <span class="font-medium text-sm sm:text-[15px]">Nous partons complètement de zéro (besoin d'aide pour tout)</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="Nous avons déjà notre logo et notre charte graphique uniquement">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
+                <span class="font-medium text-sm sm:text-[15px]">Nous avons déjà notre logo et notre charte graphique uniquement</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="Nous avons le script et l'identité visuelle, il manque la voix et l'animation">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">C</span>
+                <span class="font-medium text-sm sm:text-[15px]">Nous avons le script et l'identité visuelle, il manque la voix et l'animation</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="Tout est prêt (script, voix hors champ et visuels), il ne reste que l'animation">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">D</span>
+                <span class="font-medium text-sm sm:text-[15px]">Tout est prêt (script, voix hors champ et visuels), il ne reste que l'animation</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 3 -->
+        <div class="qualif-step" data-step="3">
+          <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
+            QUESTION 03 SUR 04 (DÉLAI ET LANCEMENT)
+          </div>
+          <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
+            3. Quelle est votre date de lancement idéale ?
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-single-group="delai">
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Urgent (moins de 2 semaines)">
+              <div class="flex items-center gap-3">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">A</span>
+                <span class="font-medium text-sm sm:text-[15px]">Urgent (moins de 2 semaines)</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Dans 3 à 4 semaines">
+              <div class="flex items-center gap-3">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
+                <span class="font-medium text-sm sm:text-[15px]">Dans 3 à 4 semaines</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="D'ici 1 à 2 mois">
+              <div class="flex items-center gap-3">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">C</span>
+                <span class="font-medium text-sm sm:text-[15px]">D'ici 1 à 2 mois</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Flexible ou en phase d'exploration">
+              <div class="flex items-center gap-3">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">D</span>
+                <span class="font-medium text-sm sm:text-[15px]">Flexible ou en phase d'exploration</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+          </div>
+
+          <div class="mt-5">
+            <label for="date-precise" class="block text-xs font-medium text-[#4E5055] mb-1.5">
+              Date précise souhaitée (optionnel)
+            </label>
+            <input
+              type="date"
+              id="date-precise"
+              class="studio-input w-full sm:w-72 rounded-xl px-4 py-3 text-sm font-mono-tech"
+            />
+          </div>
+        </div>
+
+        <!-- ÉTAPE 4 -->
+        <div class="qualif-step" data-step="4">
+          <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
+            QUESTION 04 SUR 04 (BUDGET PRÉVU)
+          </div>
+          <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-1.5">
+            4. Quelle fourchette budgétaire avez-vous prévue pour ce projet ?
+          </h2>
+          <p class="text-xs sm:text-sm text-[#4E5055] mb-6">
+            Nos productions sur mesure débutent à 900 $ CAD.
+          </p>
+
+          <div class="grid grid-cols-1 gap-3" data-single-group="budget">
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="900 $ à 1 500 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">A</span>
+                <span class="font-medium text-sm sm:text-[15px]">900 $ à 1 500 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="1 500 $ à 3 000 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
+                <span class="font-medium text-sm sm:text-[15px]">1 500 $ à 3 000 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="3 000 $ à 5 000 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">C</span>
+                <span class="font-medium text-sm sm:text-[15px]">3 000 $ à 5 000 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="Plus de 5 000 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">D</span>
+                <span class="font-medium text-sm sm:text-[15px]">Plus de 5 000 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="À définir ensemble selon vos recommandations">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">E</span>
+                <span class="font-medium text-sm sm:text-[15px]">À définir ensemble selon vos recommandations</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 5 (FINALE) -->
+        <div class="qualif-step" data-step="5">
+          <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
+            ÉTAPE FINALE (COORDONNÉES ET ENVOI)
+          </div>
+          <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
+            Où pouvons-nous vous transmettre votre soumission ?
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label for="prospect-name" class="block text-xs font-medium text-obsidian-900 mb-1.5">Nom complet *</label>
+              <input type="text" id="prospect-name" required class="studio-input w-full rounded-xl px-4 py-3 text-sm" placeholder="Ex. Maxime Tremblay" />
+            </div>
+            <div>
+              <label for="prospect-company" class="block text-xs font-medium text-obsidian-900 mb-1.5">Nom de l'entreprise *</label>
+              <input type="text" id="prospect-company" required class="studio-input w-full rounded-xl px-4 py-3 text-sm" placeholder="Ex. Votre entreprise" />
+            </div>
+            <div>
+              <label for="prospect-email" class="block text-xs font-medium text-obsidian-900 mb-1.5">Courriel *</label>
+              <input type="email" id="prospect-email" required class="studio-input w-full rounded-xl px-4 py-3 text-sm" placeholder="contact@entreprise.ca" />
+            </div>
+            <div>
+              <label for="prospect-phone" class="block text-xs font-medium text-obsidian-900 mb-1.5">Numéro de téléphone (optionnel)</label>
+              <input type="tel" id="prospect-phone" class="studio-input w-full rounded-xl px-4 py-3 text-sm" placeholder="(418) 555 0192" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian-900 text-white p-5 mb-4 border border-white/15">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+              <span class="font-mono-tech text-[11px] uppercase tracking-wider text-signal-amber">Résumé de vos réponses</span>
+              <span id="summary-package-tag" class="font-mono-tech text-[10.5px] text-white/70"></span>
+            </div>
+            <dl class="space-y-2.5 text-xs sm:text-[13px]">
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="text-white/60 shrink-0">1. Objectif et diffusion :</dt>
+                <dd id="sum-step1" class="font-medium text-white sm:text-right">À compléter</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="text-white/60 shrink-0">2. Matériel existant :</dt>
+                <dd id="sum-step2" class="font-medium text-white sm:text-right">À compléter</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="text-white/60 shrink-0">3. Date de lancement :</dt>
+                <dd id="sum-step3" class="font-medium text-white sm:text-right">À compléter</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="text-white/60 shrink-0">4. Budget prévu :</dt>
+                <dd id="sum-step4" class="font-medium text-signal-amber sm:text-right">À compléter</dd>
+              </div>
+            </dl>
+          </div>
+
+          <p class="text-[11px] text-[#4E5055]">
+            Conformité Loi 25 : Vos renseignements demeurent strictement confidentiels.
+          </p>
+        </div>
+
+        <!-- CONFIRMATION -->
+        <div id="qualif-confirmation" class="hidden text-center py-4 space-y-6">
+          <div class="w-16 h-16 rounded-2xl bg-obsidian-900 text-signal-amber mx-auto flex items-center justify-center shadow-xl border border-white/20">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-mono-tech text-xs uppercase tracking-widest text-signal-deep">DEMANDE ENVOYÉE À AGENCE KLIP</span>
+            <h2 class="font-display font-semibold text-2xl sm:text-3xl text-obsidian-900 mt-1">
+              Merci <span id="confirm-prospect-name"></span> ! Votre demande est bien reçue.
+            </h2>
+            <p class="text-sm sm:text-[15px] text-[#4E5055] max-w-lg mx-auto mt-2">
+              L'équipe d'<strong>Agence Klip</strong> prépare votre recommandation pour <strong id="confirm-prospect-company"></strong> et vous contactera sous 24 h ouvrables à <span id="confirm-prospect-email" class="underline"></span>.
+            </p>
+          </div>
+          <div class="obsidian-card rounded-2xl p-5 text-left max-w-xl mx-auto">
+            <div class="font-mono-tech text-[11px] text-signal-amber uppercase tracking-wider mb-3">
+              Récapitulatif transmis à Agence Klip
+            </div>
+            <div id="confirm-recap-content" class="space-y-2 text-xs sm:text-sm text-white/90"></div>
+          </div>
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" data-close-qualif class="btn-obsidian rounded-xl px-6 py-3.5 text-[13.5px] font-medium inline-flex items-center gap-2">
+              <span>← Retour à l'accueil</span>
+            </button>
+            <button type="button" id="reset-qualif-btn" class="btn-frosted rounded-xl px-5 py-3.5 text-[13.5px] font-medium">
+              Nouvelle demande
+            </button>
+          </div>
+        </div>
+
+        <div id="qualif-error" role="alert" class="hidden mt-4 px-4 py-2.5 rounded-xl bg-obsidian-900 text-signal-amber text-xs font-medium"></div>
+
+        <div id="qualif-nav-controls" class="mt-7 sm:mt-8 pt-5 border-t border-white/50 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+          <button type="button" id="qualif-prev-btn" class="btn-frosted rounded-xl px-5 py-3 text-xs sm:text-[13.5px] font-medium text-center hidden sm:inline-flex sm:invisible justify-center">
+            ← Précédent
+          </button>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+            <button type="button" id="qualif-next-btn" class="btn-obsidian w-full sm:w-auto justify-center rounded-xl px-6 py-3.5 sm:py-3 text-xs sm:text-[13.5px] font-medium inline-flex items-center gap-2">
+              <span>Suivant</span>
+              <span>→</span>
+            </button>
+
+            <button type="submit" id="qualif-submit-btn" class="hidden btn-obsidian w-full sm:w-auto justify-center rounded-xl px-6 sm:px-7 py-3.5 text-xs sm:text-[13.5px] font-medium items-center gap-2">
+              <span>Envoyer ma demande à Agence Klip</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="max-w-4xl w-full mx-auto text-center text-[11px] text-[#4E5055] font-mono-tech">
+      AGENCE KLIP, PRODUCTIONS SUR MESURE DÈS 900 $ CAD À QUÉBEC
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MODALE VIDÉO SHOWREEL 16:9
+       ======================================================================== -->
+  <div id="showreel-modal" role="dialog" aria-modal="true" aria-labelledby="modal-reel-title" class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-3 sm:p-6">
+    <div class="obsidian-card w-full max-w-5xl max-h-[92dvh] overflow-y-auto rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 relative">
+      <div class="flex items-start sm:items-center justify-between gap-3 mb-3 sm:mb-4">
+        <div class="min-w-0">
+          <span id="modal-reel-kicker" class="block font-mono-tech text-[10px] sm:text-[11px] text-signal-amber uppercase tracking-wider truncate">SHOWREEL OFFICIEL 2026 AGENCE KLIP</span>
+          <h3 id="modal-reel-title" class="font-display font-medium text-base sm:text-xl text-white leading-snug">
+            Bande démo Motion Design 2D et 3D et Publicités Sociales
+          </h3>
+        </div>
+        <button type="button" id="close-showreel-modal" aria-label="Fermer la vidéo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-mono-tech text-lg shrink-0">
+          ×
+        </button>
+      </div>
+
+      <div class="relative aspect-[4/3] sm:aspect-video w-full rounded-xl sm:rounded-2xl overflow-hidden bg-black border border-white/15">
+        <video
+          id="modal-showreel-video"
+          src="assets/Agence_Klip_video_demo.mp4"
+          controls
+          loop
+          playsinline
+          preload="metadata"
+          class="w-full h-full object-contain bg-black block"
+        ></video>
+        <div class="px-3 sm:px-4 py-2.5 bg-[#121316] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-signal text-white font-mono-tech text-[10px] sm:text-[10.5px]">EN LECTURE 60 FPS</span>
+            <span id="modal-reel-kpi" class="text-[11px] sm:text-xs text-white/85">Conçu à Québec pour maximiser vos conversions</span>
+          </div>
+          <button type="button" data-modal-to-qualif class="w-full sm:w-auto text-center px-4 py-2.5 sm:py-2 rounded-xl bg-white text-obsidian-900 hover:bg-signal hover:text-white transition-colors text-xs font-semibold">
+            Lancer un projet similaire →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
