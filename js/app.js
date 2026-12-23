@@ -728,7 +728,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     7. PROSPECT QUALIFICATION VIEW (#soumission — 4 QUESTIONS + FINAL STEP)
+     7. PROSPECT QUALIFICATION VIEW (#soumission — FORMULAIRE DYNAMIQUE MULTI-SERVICES)
      ------------------------------------------------------------------------ */
   const landingView = document.getElementById('landing-view');
   const qualificationView = document.getElementById('qualification-view');
@@ -746,19 +746,65 @@ document.addEventListener('DOMContentLoaded', () => {
   const packageBanner = document.getElementById('selected-package-banner');
   const packageNameEl = document.getElementById('selected-package-name');
   const clearPackageBtn = document.getElementById('clear-package-btn');
+  const webUrlWrap = document.getElementById('web-existing-url-wrap');
+  const webUrlInput = document.getElementById('web-existing-url');
+  const budgetSubtitle = document.getElementById('budget-subtitle');
+  const budgetGroupMotion = document.getElementById('budget-group-motion');
+  const budgetGroupWeb = document.getElementById('budget-group-web');
+  const budgetGroupBoth = document.getElementById('budget-group-both');
 
   const state = {
-    currentStep: 1,
-    totalSteps: 5,
+    currentStepIndex: 0,
+    service: '', // 'motion' | 'web' | 'both'
     selectedPackage: '',
+    // Motion design fields
     objectifs: new Set(),
     objectifPrecision: '',
     materiel: '',
+    // Site web fields
+    webSector: '',
+    webHasSite: '',
+    webExistingUrl: '',
+    webGoal: '',
+    webPages: '',
+    webContent: '',
+    // Shared fields
     delai: '',
     datePrecise: '',
-    budget: '',
+    budgetMotion: '',
+    budgetWeb: '',
+    budgetBoth: '',
     submitted: false
   };
+
+  function getServiceLabel(srv = state.service) {
+    if (srv === 'motion') return 'Motion design';
+    if (srv === 'web') return 'Site web';
+    if (srv === 'both') return 'Motion design et Site web';
+    return 'Non spécifié';
+  }
+
+  function getVisibleStepKeys() {
+    if (state.service === 'web') {
+      return ['service', 'web-info', 'web-scope', 'timeline', 'budget', 'contact'];
+    }
+    if (state.service === 'both') {
+      return ['service', 'motion-obj', 'motion-mat', 'web-info', 'web-scope', 'timeline', 'budget', 'contact'];
+    }
+    return ['service', 'motion-obj', 'motion-mat', 'timeline', 'budget', 'contact'];
+  }
+
+  function getCurrentStepKey() {
+    const keys = getVisibleStepKeys();
+    const idx = Math.max(0, Math.min(keys.length - 1, state.currentStepIndex));
+    return keys[idx];
+  }
+
+  function getActiveBudgetValue() {
+    if (state.service === 'web') return state.budgetWeb;
+    if (state.service === 'both') return state.budgetBoth;
+    return state.budgetMotion;
+  }
 
   function qualificationViewIsOpen() {
     return qualificationView && !qualificationView.classList.contains('hidden');
@@ -777,8 +823,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updatePackageUI() {
     if (!packageBanner || !packageNameEl) return;
-    if (state.selectedPackage) {
-      packageNameEl.textContent = state.selectedPackage;
+    const label = state.selectedPackage || (state.service === 'web' ? 'Site web' : '');
+    if (label) {
+      packageNameEl.textContent = label;
       packageBanner.classList.remove('hidden');
       packageBanner.classList.add('flex');
     } else {
@@ -788,10 +835,48 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Pre-populate sensible Step 1 objective if user clicked a specific Forfait card and hasn't chosen yet
+  function syncSingleGroupUI(groupKey) {
+    const groupEl = document.querySelector(`[data-single-group="${groupKey}"]`);
+    if (!groupEl) return;
+    const val = state[groupKey];
+    groupEl.querySelectorAll('[data-single-option]').forEach((card) => {
+      card.classList.toggle('is-selected', card.getAttribute('data-single-option') === val);
+    });
+  }
+
+  function syncWebConditionalUI() {
+    if (!webUrlWrap) return;
+    const showUrl = state.webHasSite === 'Oui';
+    webUrlWrap.classList.toggle('hidden', !showUrl);
+  }
+
+  function syncBudgetGroupUI() {
+    const srv = state.service || 'motion';
+    if (budgetGroupMotion) budgetGroupMotion.classList.toggle('hidden', srv !== 'motion');
+    if (budgetGroupWeb) budgetGroupWeb.classList.toggle('hidden', srv !== 'web');
+    if (budgetGroupBoth) budgetGroupBoth.classList.toggle('hidden', srv !== 'both');
+
+    if (budgetSubtitle) {
+      if (srv === 'web') {
+        budgetSubtitle.textContent = 'Nos sites web sur mesure débutent à 750 $ CAD (livraison entre 10 et 15 jours ouvrables).';
+      } else if (srv === 'both') {
+        budgetSubtitle.textContent = 'Motion design dès 900 $ CAD et site web dès 750 $ CAD (livraison web en 10 à 15 jours ouvrables).';
+      } else {
+        budgetSubtitle.textContent = 'Nos productions sur mesure débutent à 900 $ CAD.';
+      }
+    }
+  }
+
   function applyPackagePreselection(pkgName) {
     if (!pkgName) return;
     state.selectedPackage = pkgName;
+
+    if (pkgName.includes('360')) {
+      state.service = 'both';
+    } else {
+      state.service = 'motion';
+    }
+    syncSingleGroupUI('service');
     updatePackageUI();
 
     if (state.objectifs.size === 0) {
@@ -829,8 +914,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function renderStep(stepNum) {
-    state.currentStep = Math.max(1, Math.min(state.totalSteps, stepNum));
+  function renderStep(stepIndex) {
+    const visibleKeys = getVisibleStepKeys();
+    state.currentStepIndex = Math.max(0, Math.min(visibleKeys.length - 1, stepIndex));
+    const currentKey = visibleKeys[state.currentStepIndex];
     showError('');
 
     if (state.submitted) {
@@ -846,28 +933,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (navControls) navControls.classList.remove('hidden');
 
     stepPanels.forEach((panel) => {
-      const s = Number(panel.getAttribute('data-step'));
-      panel.classList.toggle('is-active', s === state.currentStep);
+      panel.classList.toggle('is-active', panel.getAttribute('data-step-key') === currentKey);
     });
 
+    if (currentKey === 'web-info') syncWebConditionalUI();
+    if (currentKey === 'budget') syncBudgetGroupUI();
+
     if (stepIndicator) {
-      stepIndicator.textContent = `Étape ${state.currentStep} sur ${state.totalSteps}`;
+      stepIndicator.textContent = `Étape ${state.currentStepIndex + 1} sur ${visibleKeys.length}`;
     }
 
     if (progressBar) {
-      const pct = Math.round((state.currentStep / state.totalSteps) * 100);
+      const pct = Math.round(((state.currentStepIndex + 1) / visibleKeys.length) * 100);
       progressBar.style.width = `${pct}%`;
     }
 
     if (prevBtn) {
-      const isFirst = state.currentStep === 1;
+      const isFirst = state.currentStepIndex === 0;
       prevBtn.classList.toggle('hidden', isFirst);
       prevBtn.classList.toggle('inline-flex', !isFirst);
       prevBtn.classList.toggle('sm:inline-flex', isFirst);
       prevBtn.classList.toggle('sm:invisible', isFirst);
     }
 
-    const isFinalStep = state.currentStep === state.totalSteps;
+    const isFinalStep = currentKey === 'contact';
     if (nextBtn) {
       nextBtn.classList.toggle('hidden', isFinalStep);
       nextBtn.classList.toggle('inline-flex', !isFinalStep);
@@ -882,7 +971,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function getStep1SummaryText() {
+  function getMotionObjSummaryText() {
     const arr = Array.from(state.objectifs);
     const precision = (document.getElementById('objectif-precision')?.value || '').trim();
     state.objectifPrecision = precision;
@@ -901,46 +990,127 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'Non spécifié';
   }
 
-  function populateSummary() {
-    const s1 = document.getElementById('sum-step1');
-    const s2 = document.getElementById('sum-step2');
-    const s3 = document.getElementById('sum-step3');
-    const s4 = document.getElementById('sum-step4');
-    const pkgTag = document.getElementById('summary-package-tag');
-
-    if (s1) s1.textContent = getStep1SummaryText();
-    if (s2) s2.textContent = state.materiel || 'Non spécifié';
-    if (s3) s3.textContent = getStep3SummaryText();
-    if (s4) s4.textContent = state.budget || 'Non spécifié';
-    if (pkgTag) {
-      pkgTag.textContent = state.selectedPackage ? state.selectedPackage : 'Sur mesure';
+  function buildSummaryRows() {
+    const rows = [['Service choisi', getServiceLabel()]];
+    if (state.selectedPackage) {
+      rows.push(['Forfait pressenti', state.selectedPackage]);
     }
+
+    if (state.service === 'motion' || state.service === 'both') {
+      rows.push(['Objectif vidéo et diffusion', getMotionObjSummaryText()]);
+      rows.push(['Matériel existant', state.materiel || 'Non spécifié']);
+    }
+
+    if (state.service === 'web' || state.service === 'both') {
+      const sector = (document.getElementById('web-sector')?.value || '').trim();
+      state.webSector = sector;
+      rows.push(['Secteur d’activité', sector || 'Non spécifié']);
+
+      if (state.webHasSite === 'Oui') {
+        const url = (webUrlInput?.value || '').trim();
+        state.webExistingUrl = url;
+        rows.push(['Site existant', url ? `Oui (${url})` : 'Oui']);
+      } else if (state.webHasSite === 'Non') {
+        rows.push(['Site existant', 'Non, création complète']);
+      }
+
+      rows.push(['Objectif du site web', state.webGoal || 'Non spécifié']);
+      rows.push(['Nombre de pages', state.webPages || 'Non spécifié']);
+      rows.push(['Contenu prêt', state.webContent || 'Non spécifié']);
+    }
+
+    rows.push(['Échéancier souhaité', getStep3SummaryText()]);
+    rows.push(['Budget prévu', getActiveBudgetValue() || 'Non spécifié']);
+    return rows;
+  }
+
+  function populateSummary() {
+    const listEl = document.getElementById('dynamic-summary-list');
+    const pkgTag = document.getElementById('summary-package-tag');
+    if (pkgTag) {
+      pkgTag.textContent = state.selectedPackage || getServiceLabel();
+    }
+    if (!listEl) return;
+
+    listEl.innerHTML = '';
+    buildSummaryRows().forEach(([label, value], idx, arr) => {
+      const row = document.createElement('div');
+      row.className = 'flex flex-col sm:flex-row sm:justify-between gap-1';
+      const dt = document.createElement('dt');
+      dt.className = 'text-white/60 shrink-0';
+      dt.textContent = `${label} :`;
+      const dd = document.createElement('dd');
+      dd.className = idx === arr.length - 1 ? 'font-medium text-signal-amber sm:text-right' : 'font-medium text-white sm:text-right';
+      dd.textContent = value;
+      row.appendChild(dt);
+      row.appendChild(dd);
+      listEl.appendChild(row);
+    });
   }
 
   function validateCurrentStep() {
-    if (state.currentStep === 1) {
+    const currentKey = getCurrentStepKey();
+
+    if (currentKey === 'service') {
+      if (!state.service) {
+        showError('Veuillez choisir le service dont vous avez besoin.');
+        return false;
+      }
+    } else if (currentKey === 'motion-obj') {
       const precision = (document.getElementById('objectif-precision')?.value || '').trim();
       if (state.objectifs.size === 0 && !precision) {
         showError('Veuillez sélectionner au moins un objectif ou préciser votre besoin.');
         return false;
       }
-    } else if (state.currentStep === 2) {
+    } else if (currentKey === 'motion-mat') {
       if (!state.materiel) {
         showError('Veuillez sélectionner une option concernant votre matériel existant.');
         return false;
       }
-    } else if (state.currentStep === 3) {
-      const dateVal = (document.getElementById('date-precise')?.value || '').trim();
-      if (!state.delai && !dateVal) {
-        showError('Veuillez choisir un délai de lancement ou indiquer une date souhaitée.');
+    } else if (currentKey === 'web-info') {
+      const sector = (document.getElementById('web-sector')?.value || '').trim();
+      state.webSector = sector;
+      if (!sector) {
+        showError('Veuillez indiquer votre secteur d’activité.');
         return false;
       }
-    } else if (state.currentStep === 4) {
-      if (!state.budget) {
+      if (!state.webHasSite) {
+        showError('Veuillez indiquer si vous avez déjà un site web.');
+        return false;
+      }
+      if (state.webHasSite === 'Oui') {
+        const url = (webUrlInput?.value || '').trim();
+        state.webExistingUrl = url;
+        if (!url) {
+          showError('Veuillez entrer l’adresse (URL) de votre site web actuel.');
+          return false;
+        }
+      }
+      if (!state.webGoal) {
+        showError('Veuillez sélectionner l’objectif principal du site web.');
+        return false;
+      }
+    } else if (currentKey === 'web-scope') {
+      if (!state.webPages) {
+        showError('Veuillez sélectionner le nombre de pages souhaité.');
+        return false;
+      }
+      if (!state.webContent) {
+        showError('Veuillez indiquer si votre contenu est prêt.');
+        return false;
+      }
+    } else if (currentKey === 'timeline') {
+      const dateVal = (document.getElementById('date-precise')?.value || '').trim();
+      if (!state.delai && !dateVal) {
+        showError('Veuillez choisir un échéancier ou indiquer une date souhaitée.');
+        return false;
+      }
+    } else if (currentKey === 'budget') {
+      if (!getActiveBudgetValue()) {
         showError('Veuillez sélectionner une fourchette budgétaire prévue.');
         return false;
       }
-    } else if (state.currentStep === 5) {
+    } else if (currentKey === 'contact') {
       const name = (document.getElementById('prospect-name')?.value || '').trim();
       const company = (document.getElementById('prospect-company')?.value || '').trim();
       const email = (document.getElementById('prospect-email')?.value || '').trim();
@@ -955,11 +1125,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
       }
     }
+
     showError('');
     return true;
   }
 
-  // Step 1 Multi-choice bindings
+  // Multi-choice bindings (Motion Objective)
   document.querySelectorAll('[data-multi-option]').forEach((card) => {
     card.addEventListener('click', () => {
       const val = card.getAttribute('data-multi-option');
@@ -973,7 +1144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Steps 2, 3, 4 Single-choice bindings
+  // Single-choice bindings across all dynamic groups
   document.querySelectorAll('[data-single-group]').forEach((groupEl) => {
     const groupKey = groupEl.getAttribute('data-single-group');
     const cards = Array.from(groupEl.querySelectorAll('[data-single-option]'));
@@ -982,6 +1153,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const val = card.getAttribute('data-single-option');
         state[groupKey] = val;
         cards.forEach((c) => c.classList.toggle('is-selected', c === card));
+        if (groupKey === 'webHasSite') syncWebConditionalUI();
+        if (groupKey === 'service') {
+          updatePackageUI();
+          syncBudgetGroupUI();
+        }
         showError('');
       });
     });
@@ -990,7 +1166,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
       if (validateCurrentStep()) {
-        renderStep(state.currentStep + 1);
+        renderStep(state.currentStepIndex + 1);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
@@ -998,7 +1174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      renderStep(state.currentStep - 1);
+      renderStep(state.currentStepIndex - 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
@@ -1020,13 +1196,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const recapEl = document.getElementById('confirm-recap-content');
       if (recapEl) {
         const rows = [
-          state.selectedPackage ? ['Forfait pressenti', state.selectedPackage] : null,
-          ['Objectif & diffusion', getStep1SummaryText()],
-          ['Matériel existant', state.materiel],
-          ['Délai souhaité', getStep3SummaryText()],
-          ['Budget prévu', state.budget],
+          ...buildSummaryRows(),
           ['Contact', `${name}, ${company}${phone ? ` (${phone})` : ''}`]
-        ].filter(Boolean);
+        ];
 
         recapEl.innerHTML = '';
         rows.forEach(([label, value]) => {
@@ -1045,7 +1217,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       state.submitted = true;
-      renderStep(state.totalSteps);
+      renderStep(getVisibleStepKeys().length - 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
@@ -1055,25 +1227,44 @@ document.addEventListener('DOMContentLoaded', () => {
   if (resetQualifBtn) {
     resetQualifBtn.addEventListener('click', () => {
       state.submitted = false;
-      state.currentStep = 1;
+      state.currentStepIndex = 0;
+      state.service = '';
+      state.selectedPackage = '';
       state.objectifs.clear();
+      state.objectifPrecision = '';
       state.materiel = '';
+      state.webSector = '';
+      state.webHasSite = '';
+      state.webExistingUrl = '';
+      state.webGoal = '';
+      state.webPages = '';
+      state.webContent = '';
       state.delai = '';
-      state.budget = '';
+      state.datePrecise = '';
+      state.budgetMotion = '';
+      state.budgetWeb = '';
+      state.budgetBoth = '';
       syncStep1Cards();
+      syncWebConditionalUI();
+      updatePackageUI();
       document.querySelectorAll('[data-single-option]').forEach((c) => c.classList.remove('is-selected'));
       qualifForm?.reset();
-      renderStep(1);
+      renderStep(0);
     });
   }
 
   /* ------------------------------------------------------------------------
      8. VIEW SWITCHING & URL HASH ROUTING (#soumission <-> Landing Page)
      ------------------------------------------------------------------------ */
-  function openQualificationView(packageName = '') {
+  function openQualificationView(packageName = '', preselectedService = '') {
     if (!landingView || !qualificationView) return;
     if (packageName) {
       applyPackagePreselection(packageName);
+    } else if (preselectedService) {
+      state.service = preselectedService;
+      syncSingleGroupUI('service');
+      updatePackageUI();
+      syncBudgetGroupUI();
     }
     landingView.classList.add('hidden');
     qualificationView.classList.remove('hidden');
@@ -1084,7 +1275,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
     triggerLogoEntrance(qualificationView);
-    renderStep(state.currentStep);
+    renderStep(state.currentStepIndex);
   }
 
   function closeQualificationView() {
@@ -1103,7 +1294,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-open-qualif]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const pkg = btn.getAttribute('data-open-qualif') || '';
-      openQualificationView(pkg);
+      openQualificationView(pkg, '');
+    });
+  });
+
+  document.querySelectorAll('[data-open-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const srv = btn.getAttribute('data-open-service') || 'web';
+      state.selectedPackage = '';
+      state.currentStepIndex = 0;
+      openQualificationView('', srv);
     });
   });
 

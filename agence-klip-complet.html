@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agence Klip, Studio de Motion Design et Vidéos Publicitaires à Québec</title>
-  <meta name="description" content="Agence Klip conçoit des animations 2D et 3D sur mesure, des publicités réseaux sociaux et des vidéos explicatives pour les PME du Québec." />
+  <title>Agence Klip, Motion design et sites web à Québec</title>
+  <meta name="description" content="Agence Klip conçoit des animations publicitaires et des sites web sur mesure pour propulser les entreprises de services d'ici." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_CA" />
+  <meta property="og:title" content="Agence Klip, Motion design et sites web à Québec" />
+  <meta property="og:description" content="Agence Klip conçoit des animations publicitaires et des sites web sur mesure pour propulser les entreprises de services d'ici." />
+  <meta property="og:url" content="https://agence-klip.vercel.app/" />
 
   <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono & Instrument Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -919,11 +924,12 @@ input {
         </a>
 
         <!-- Center Minimal Links -->
-        <div class="hidden md:flex items-center gap-7 lg:gap-8 text-[13.5px] font-normal text-[#252629]">
+        <div class="hidden md:flex items-center gap-6 lg:gap-7 text-[13.5px] font-normal text-[#252629]">
           <a href="#realisations" class="hover:text-black transition-colors py-1">Réalisations</a>
           <a href="#services" class="hover:text-black transition-colors py-1">Services</a>
           <a href="#processus" class="hover:text-black transition-colors py-1">Processus</a>
           <a href="#forfaits" class="hover:text-black transition-colors py-1">Forfaits</a>
+          <button type="button" data-open-service="web" class="hover:text-black transition-colors py-1 font-medium text-signal-deep whitespace-nowrap">Demander un site web</button>
         </div>
 
         <!-- Right Tactile Obsidian CTA + Mobile Hamburger -->
@@ -947,6 +953,7 @@ input {
         <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-obsidian-900 hover:bg-white/30">Services</a>
         <a href="#processus" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-obsidian-900 hover:bg-white/30">Processus</a>
         <a href="#forfaits" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-obsidian-900 hover:bg-white/30">Forfaits</a>
+        <button type="button" data-open-service="web" class="mobile-nav-link w-full text-left block px-3 py-2.5 rounded-xl text-sm font-semibold text-signal-deep hover:bg-white/30">Demander un site web</button>
         <div class="pt-1.5 border-t border-white/40">
           <button type="button" data-open-qualif="" class="mobile-nav-link btn-obsidian w-full rounded-xl py-2.5 px-4 text-sm font-medium inline-flex items-center justify-center gap-2">
             <span>Démarrer un projet</span>
@@ -969,7 +976,7 @@ input {
               <div class="hairline-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full">
                 <span class="signal-dot" aria-hidden="true"></span>
                 <span class="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#2B2C30]">
-                  Agence de Motion Design à Québec
+                  Motion design et sites web à Québec
                 </span>
               </div>
             </div>
@@ -985,7 +992,7 @@ input {
                   <path d="M18 16.5H21C24.3 16.5 27 19.2 27 22.5V25.5H24C20.7 25.5 18 22.8 18 19.5V16.5Z" />
                 </svg>
               </span>
-              <span class="block">en vidéos publicitaires</span>
+              <span class="block">en vidéos et sites web</span>
               <span class="block text-[#8E9095]">qui captent l'attention.</span>
             </h1>
 
@@ -996,7 +1003,7 @@ input {
                   <span class="klip-char" style="--char-index:0">A</span><span class="klip-char" style="--char-index:1">g</span><span class="klip-char" style="--char-index:2">e</span><span class="klip-char" style="--char-index:3">n</span><span class="klip-char" style="--char-index:4">c</span><span class="klip-char" style="--char-index:5">e</span><span class="klip-char is-space" style="--char-index:6">&nbsp;</span><span class="klip-char" style="--char-index:7">K</span><span class="klip-char" style="--char-index:8">l</span><span class="klip-char" style="--char-index:9">i</span><span class="klip-char" style="--char-index:10">p</span>
                 </span>
               </span>
-              conçoit des animations sur mesure et des publicités à fort taux de conversion pour propulser les entreprises d'ici.
+              conçoit des animations publicitaires et des sites web sur mesure pour propulser les entreprises de services d'ici.
             </p>
 
             <!-- Dual Matching-Height CTA Buttons -->
@@ -1680,37 +1687,42 @@ input {
             </div>
           </div>
 
-          <!-- Bento 4 -->
+          <!-- Bento 4: Création de sites web pour entreprises de services -->
           <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-8 lg:p-9 flex flex-col justify-between reveal-up reveal-delay-1">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
               <span class="px-3 py-1 rounded-full bg-obsidian-900 text-white font-mono-tech text-[10.5px] uppercase tracking-wider">
-                04 WEB ET MOTION
+                04 SITES WEB POUR ENTREPRISES DE SERVICES
               </span>
               <span class="font-mono-tech text-xs text-[#4E5055]">LOI 96 ET LOI 25</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-              <div class="md:col-span-7">
-                <h3 class="font-display font-medium text-2xl sm:text-[1.7rem] text-obsidian-900 mb-3">
-                  Pages d'atterrissage haute conversion
+              <div class="md:col-span-7 space-y-4">
+                <h3 class="font-display font-medium text-2xl sm:text-[1.7rem] text-obsidian-900">
+                  Création de sites web orientés appels et soumissions
                 </h3>
                 <p class="text-sm sm:text-[15px] text-[#4E5055] leading-relaxed">
-                  Maximisez le rendement de vos campagnes vidéo avec une page dédiée rapide intégrant votre animation, votre offre claire et une demande de soumission en 3 clics.
+                  Sites vitrines et pages d'atterrissage conçus pour les entreprises de services du Québec : rapides sur mobile, SEO local soigné et formulaire de soumission rapide.
                 </p>
+                <div>
+                  <button type="button" data-open-service="web" class="btn-obsidian cta-vibrate rounded-xl px-5 py-3 text-xs sm:text-[13px] font-medium inline-flex items-center justify-center">
+                    Demander un site web
+                  </button>
+                </div>
               </div>
               <div class="md:col-span-5 rounded-2xl bg-obsidian-900 p-4 text-white border border-white/15">
                 <div class="font-mono-tech text-[10px] text-signal-amber mb-2">PARCOURS CLIENT</div>
                 <div class="space-y-2 text-xs">
                   <div class="flex items-center justify-between py-1 border-b border-white/10">
-                    <span class="text-white/70">1. Pub Motion</span>
-                    <span class="font-mono-tech">Attention</span>
+                    <span class="text-white/70">1. Visite mobile</span>
+                    <span class="font-mono-tech">Rapide</span>
                   </div>
                   <div class="flex items-center justify-between py-1 border-b border-white/10">
-                    <span class="text-white/70">2. Page dédiée</span>
-                    <span class="font-mono-tech">Clarté</span>
+                    <span class="text-white/70">2. Offre claire</span>
+                    <span class="font-mono-tech">Confiance</span>
                   </div>
                   <div class="flex items-center justify-between py-1">
                     <span class="text-signal-amber">3. Résultat</span>
-                    <span class="font-mono-tech text-signal-amber">Demandes</span>
+                    <span class="font-mono-tech text-signal-amber">Soumissions</span>
                   </div>
                 </div>
               </div>
@@ -1953,6 +1965,7 @@ input {
             <a href="#services" class="hover:text-black">Services</a>
             <a href="#processus" class="hover:text-black">Processus</a>
             <a href="#forfaits" class="hover:text-black">Forfaits</a>
+            <button type="button" data-open-service="web" class="font-semibold text-obsidian-900 hover:text-signal-deep">Demander un site web</button>
             <button type="button" data-open-qualif="" class="font-semibold text-signal-deep hover:underline">Soumission →</button>
           </div>
         </div>
@@ -2011,14 +2024,59 @@ input {
     <div class="max-w-3xl w-full mx-auto my-6 sm:my-8 flex-1 flex flex-col justify-center">
       <form id="qualification-form" novalidate class="glass-card rounded-3xl sm:rounded-[2rem] p-5 sm:p-10 lg:p-12">
 
-        <!-- ÉTAPE 1 -->
-        <div class="qualif-step is-active" data-step="1">
+        <!-- ÉTAPE SERVICE : CHOIX DU SERVICE -->
+        <div class="qualif-step is-active" data-step-key="service">
           <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
-            QUESTION 01 SUR 04 (CHOIX MULTIPLES)
+            POINT DE DÉPART (CHOIX UNIQUE)
           </div>
           <h1 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
-            1. Quel est l'objectif principal de la vidéo et où sera-t-elle diffusée ?
+            De quoi avez-vous besoin ?
           </h1>
+
+          <div class="grid grid-cols-1 gap-3" data-single-group="service">
+            <button type="button" class="option-card rounded-2xl p-4 sm:p-5 text-left flex items-center justify-between gap-4" data-single-option="motion">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-8 h-8 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">A</span>
+                <div>
+                  <div class="font-medium text-sm sm:text-base">Motion design</div>
+                  <div class="text-xs opacity-75 mt-0.5">Publicités sociales, vidéos explicatives et animations sur mesure</div>
+                </div>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 sm:p-5 text-left flex items-center justify-between gap-4" data-single-option="web">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-8 h-8 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
+                <div>
+                  <div class="font-medium text-sm sm:text-base">Site web</div>
+                  <div class="text-xs opacity-75 mt-0.5">Site vitrine ou page d'atterrissage pour entreprise de services</div>
+                </div>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 sm:p-5 text-left flex items-center justify-between gap-4" data-single-option="both">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-8 h-8 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">C</span>
+                <div>
+                  <div class="font-medium text-sm sm:text-base">Les deux</div>
+                  <div class="text-xs opacity-75 mt-0.5">Site web orienté conversion et animations vidéo intégrées</div>
+                </div>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE MOTION 1 : OBJECTIF ET DIFFUSION -->
+        <div class="qualif-step" data-step-key="motion-obj">
+          <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
+            MOTION DESIGN (CHOIX MULTIPLES)
+          </div>
+          <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
+            Quel est l'objectif principal de la vidéo et où sera-t-elle diffusée ?
+          </h2>
 
           <div class="grid grid-cols-1 gap-3" id="step1-options">
             <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-multi-option="Publicité réseaux sociaux (Meta, Facebook et Instagram)">
@@ -2075,13 +2133,13 @@ input {
           </div>
         </div>
 
-        <!-- ÉTAPE 2 -->
-        <div class="qualif-step" data-step="2">
+        <!-- ÉTAPE MOTION 2 : MATÉRIEL EXISTANT -->
+        <div class="qualif-step" data-step-key="motion-mat">
           <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
-            QUESTION 02 SUR 04 (CHOIX UNIQUE)
+            MOTION DESIGN (MATÉRIEL EXISTANT)
           </div>
           <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
-            2. Avez-vous déjà le scénario (script), la voix hors champ et votre charte graphique, ou partons-nous de zéro ?
+            Avez-vous déjà le scénario (script), la voix hors champ et votre charte graphique, ou partons-nous de zéro ?
           </h2>
 
           <div class="grid grid-cols-1 gap-3" data-single-group="materiel">
@@ -2119,19 +2177,159 @@ input {
           </div>
         </div>
 
-        <!-- ÉTAPE 3 -->
-        <div class="qualif-step" data-step="3">
+        <!-- ÉTAPE SITE WEB 1 : SECTEUR, SITE EXISTANT ET OBJECTIF -->
+        <div class="qualif-step" data-step-key="web-info">
           <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
-            QUESTION 03 SUR 04 (DÉLAI ET LANCEMENT)
+            SITE WEB (PROFIL ET OBJECTIF)
           </div>
           <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
-            3. Quelle est votre date de lancement idéale ?
+            Parlez-nous de votre entreprise et de votre projet web
+          </h2>
+
+          <div class="space-y-5">
+            <div>
+              <label for="web-sector" class="block text-xs font-semibold text-obsidian-900 mb-1.5">
+                Secteur d'activité *
+              </label>
+              <input
+                type="text"
+                id="web-sector"
+                class="studio-input w-full rounded-xl px-4 py-3 text-sm"
+                placeholder="Ex. Rénovation, esthétique automobile, clinique, paysagement, plomberie..."
+              />
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold text-obsidian-900 mb-2">
+                Avez-vous déjà un site web ? *
+              </span>
+              <div class="grid grid-cols-2 gap-3" data-single-group="webHasSite">
+                <button type="button" class="option-card rounded-2xl p-3.5 text-left flex items-center justify-between gap-3" data-single-option="Oui">
+                  <span class="font-medium text-sm">Oui, j'ai déjà un site</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+                <button type="button" class="option-card rounded-2xl p-3.5 text-left flex items-center justify-between gap-3" data-single-option="Non">
+                  <span class="font-medium text-sm">Non, création complète</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="web-existing-url-wrap" class="hidden">
+              <label for="web-existing-url" class="block text-xs font-semibold text-obsidian-900 mb-1.5">
+                Adresse de votre site actuel (URL) *
+              </label>
+              <input
+                type="url"
+                id="web-existing-url"
+                class="studio-input w-full rounded-xl px-4 py-3 text-sm"
+                placeholder="https://www.votreentreprise.ca"
+              />
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold text-obsidian-900 mb-2">
+                Objectif principal du site web *
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-single-group="webGoal">
+                <button type="button" class="option-card rounded-2xl p-3.5 text-left flex items-center justify-between gap-3" data-single-option="Générer des appels et demandes de soumission">
+                  <span class="font-medium text-sm">Générer des appels et soumissions</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+                <button type="button" class="option-card rounded-2xl p-3.5 text-left flex items-center justify-between gap-3" data-single-option="Prendre des rendez-vous en ligne">
+                  <span class="font-medium text-sm">Prendre des rendez-vous en ligne</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+                <button type="button" class="option-card rounded-2xl p-3.5 text-left flex items-center justify-between gap-3" data-single-option="Moderniser mon image et inspirer confiance">
+                  <span class="font-medium text-sm">Moderniser mon image de marque</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+                <button type="button" class="option-card rounded-2xl p-3.5 text-left flex items-center justify-between gap-3" data-single-option="Convertir le trafic publicitaire (Landing page)">
+                  <span class="font-medium text-sm">Convertir mes publicités (Landing page)</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE SITE WEB 2 : PAGES ET CONTENU -->
+        <div class="qualif-step" data-step-key="web-scope">
+          <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
+            SITE WEB (ENVERGURE ET CONTENU)
+          </div>
+          <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
+            Quel format de site et où en est votre contenu ?
+          </h2>
+
+          <div class="space-y-6">
+            <div>
+              <span class="block text-xs font-semibold text-obsidian-900 mb-2">
+                Nombre de pages souhaité *
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-single-group="webPages">
+                <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Page unique (Landing Page)">
+                  <span class="font-medium text-sm">Page unique (Landing Page)</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+                <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="2 à 4 pages">
+                  <span class="font-medium text-sm">2 à 4 pages</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+                <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="5 à 8 pages">
+                  <span class="font-medium text-sm">5 à 8 pages</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+                <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Plus de 8 pages">
+                  <span class="font-medium text-sm">Plus de 8 pages</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold text-obsidian-900 mb-2">
+                Votre contenu (textes, photos, logo) est-il prêt ? *
+              </span>
+              <div class="grid grid-cols-1 gap-2.5" data-single-group="webContent">
+                <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Oui, textes et photos sont prêts">
+                  <span class="font-medium text-sm">Oui, textes et photos sont prêts</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+                <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Partiellement prêt (j'ai le logo ou quelques photos)">
+                  <span class="font-medium text-sm">Partiellement prêt (j'ai le logo ou quelques photos)</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+                <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Non, besoin d'aide pour la rédaction et les visuels">
+                  <span class="font-medium text-sm">Non, besoin d'aide pour la rédaction et les visuels</span>
+                  <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE COMMUNE : ÉCHÉANCIER ET LANCEMENT (SANS DOUBLON) -->
+        <div class="qualif-step" data-step-key="timeline">
+          <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
+            ÉCHÉANCIER ET LANCEMENT
+          </div>
+          <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-6">
+            Quelle est votre date de lancement idéale ?
           </h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-single-group="delai">
-            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Urgent (moins de 2 semaines)">
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Livraison standard (10 à 15 jours ouvrables)">
               <div class="flex items-center gap-3">
                 <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">A</span>
+                <span class="font-medium text-sm sm:text-[15px]">Livraison standard (10 à 15 jours ouvrables)</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Urgent (moins de 2 semaines)">
+              <div class="flex items-center gap-3">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
                 <span class="font-medium text-sm sm:text-[15px]">Urgent (moins de 2 semaines)</span>
               </div>
               <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
@@ -2139,16 +2337,8 @@ input {
 
             <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="Dans 3 à 4 semaines">
               <div class="flex items-center gap-3">
-                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
-                <span class="font-medium text-sm sm:text-[15px]">Dans 3 à 4 semaines</span>
-              </div>
-              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
-            </button>
-
-            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-3" data-single-option="D'ici 1 à 2 mois">
-              <div class="flex items-center gap-3">
                 <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">C</span>
-                <span class="font-medium text-sm sm:text-[15px]">D'ici 1 à 2 mois</span>
+                <span class="font-medium text-sm sm:text-[15px]">Dans 3 à 4 semaines</span>
               </div>
               <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
             </button>
@@ -2174,19 +2364,20 @@ input {
           </div>
         </div>
 
-        <!-- ÉTAPE 4 -->
-        <div class="qualif-step" data-step="4">
+        <!-- ÉTAPE COMMUNE : BUDGET DYNAMIQUE SELON LE SERVICE -->
+        <div class="qualif-step" data-step-key="budget">
           <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
-            QUESTION 04 SUR 04 (BUDGET PRÉVU)
+            BUDGET PRÉVU
           </div>
           <h2 class="font-display font-medium text-2xl sm:text-3xl text-obsidian-900 tracking-tight mb-1.5">
-            4. Quelle fourchette budgétaire avez-vous prévue pour ce projet ?
+            Quelle fourchette budgétaire avez-vous prévue pour ce projet ?
           </h2>
-          <p class="text-xs sm:text-sm text-[#4E5055] mb-6">
+          <p id="budget-subtitle" class="text-xs sm:text-sm text-[#4E5055] mb-6">
             Nos productions sur mesure débutent à 900 $ CAD.
           </p>
 
-          <div class="grid grid-cols-1 gap-3" data-single-group="budget">
+          <!-- Budget Motion Design -->
+          <div id="budget-group-motion" class="grid grid-cols-1 gap-3" data-single-group="budgetMotion">
             <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="900 $ à 1 500 $ CAD">
               <div class="flex items-center gap-3.5">
                 <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">A</span>
@@ -2194,7 +2385,6 @@ input {
               </div>
               <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
             </button>
-
             <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="1 500 $ à 3 000 $ CAD">
               <div class="flex items-center gap-3.5">
                 <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
@@ -2202,7 +2392,6 @@ input {
               </div>
               <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
             </button>
-
             <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="3 000 $ à 5 000 $ CAD">
               <div class="flex items-center gap-3.5">
                 <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">C</span>
@@ -2210,7 +2399,6 @@ input {
               </div>
               <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
             </button>
-
             <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="Plus de 5 000 $ CAD">
               <div class="flex items-center gap-3.5">
                 <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">D</span>
@@ -2218,7 +2406,77 @@ input {
               </div>
               <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
             </button>
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="À définir ensemble selon vos recommandations">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">E</span>
+                <span class="font-medium text-sm sm:text-[15px]">À définir ensemble selon vos recommandations</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+          </div>
 
+          <!-- Budget Site web (750 $ à 2 500 $ CAD) -->
+          <div id="budget-group-web" class="hidden grid grid-cols-1 gap-3" data-single-group="budgetWeb">
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="750 $ à 1 200 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">A</span>
+                <span class="font-medium text-sm sm:text-[15px]">750 $ à 1 200 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="1 200 $ à 1 800 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
+                <span class="font-medium text-sm sm:text-[15px]">1 200 $ à 1 800 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="1 800 $ à 2 500 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">C</span>
+                <span class="font-medium text-sm sm:text-[15px]">1 800 $ à 2 500 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="À définir ensemble selon vos recommandations">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">D</span>
+                <span class="font-medium text-sm sm:text-[15px]">À définir ensemble selon vos recommandations</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+          </div>
+
+          <!-- Budget Les deux -->
+          <div id="budget-group-both" class="hidden grid grid-cols-1 gap-3" data-single-group="budgetBoth">
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="1 650 $ à 2 800 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">A</span>
+                <span class="font-medium text-sm sm:text-[15px]">1 650 $ à 2 800 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="2 800 $ à 4 500 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">B</span>
+                <span class="font-medium text-sm sm:text-[15px]">2 800 $ à 4 500 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="4 500 $ à 6 500 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">C</span>
+                <span class="font-medium text-sm sm:text-[15px]">4 500 $ à 6 500 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
+            <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="Plus de 6 500 $ CAD">
+              <div class="flex items-center gap-3.5">
+                <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">D</span>
+                <span class="font-medium text-sm sm:text-[15px]">Plus de 6 500 $ CAD</span>
+              </div>
+              <span class="option-check w-5 h-5 rounded-full border border-black/25 flex items-center justify-center text-xs shrink-0">●</span>
+            </button>
             <button type="button" class="option-card rounded-2xl p-4 text-left flex items-center justify-between gap-4" data-single-option="À définir ensemble selon vos recommandations">
               <div class="flex items-center gap-3.5">
                 <span class="option-key-badge w-7 h-7 rounded-lg bg-white/60 border border-black/10 font-mono-tech text-xs font-medium flex items-center justify-center shrink-0">E</span>
@@ -2229,8 +2487,8 @@ input {
           </div>
         </div>
 
-        <!-- ÉTAPE 5 (FINALE) -->
-        <div class="qualif-step" data-step="5">
+        <!-- ÉTAPE FINALE : COORDONNÉES COMMUNES ET RÉCAPITULATIF DYNAMIQUE -->
+        <div class="qualif-step" data-step-key="contact">
           <div class="font-mono-tech text-[11px] text-signal-deep uppercase tracking-wider mb-2">
             ÉTAPE FINALE (COORDONNÉES ET ENVOI)
           </div>
@@ -2262,24 +2520,7 @@ input {
               <span class="font-mono-tech text-[11px] uppercase tracking-wider text-signal-amber">Résumé de vos réponses</span>
               <span id="summary-package-tag" class="font-mono-tech text-[10.5px] text-white/70"></span>
             </div>
-            <dl class="space-y-2.5 text-xs sm:text-[13px]">
-              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt class="text-white/60 shrink-0">1. Objectif et diffusion :</dt>
-                <dd id="sum-step1" class="font-medium text-white sm:text-right">À compléter</dd>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt class="text-white/60 shrink-0">2. Matériel existant :</dt>
-                <dd id="sum-step2" class="font-medium text-white sm:text-right">À compléter</dd>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt class="text-white/60 shrink-0">3. Date de lancement :</dt>
-                <dd id="sum-step3" class="font-medium text-white sm:text-right">À compléter</dd>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt class="text-white/60 shrink-0">4. Budget prévu :</dt>
-                <dd id="sum-step4" class="font-medium text-signal-amber sm:text-right">À compléter</dd>
-              </div>
-            </dl>
+            <dl id="dynamic-summary-list" class="space-y-2.5 text-xs sm:text-[13px]"></dl>
           </div>
 
           <p class="text-[11px] text-[#4E5055]">
@@ -3119,7 +3360,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     7. PROSPECT QUALIFICATION VIEW (#soumission — 4 QUESTIONS + FINAL STEP)
+     7. PROSPECT QUALIFICATION VIEW (#soumission — FORMULAIRE DYNAMIQUE MULTI-SERVICES)
      ------------------------------------------------------------------------ */
   const landingView = document.getElementById('landing-view');
   const qualificationView = document.getElementById('qualification-view');
@@ -3137,19 +3378,65 @@ document.addEventListener('DOMContentLoaded', () => {
   const packageBanner = document.getElementById('selected-package-banner');
   const packageNameEl = document.getElementById('selected-package-name');
   const clearPackageBtn = document.getElementById('clear-package-btn');
+  const webUrlWrap = document.getElementById('web-existing-url-wrap');
+  const webUrlInput = document.getElementById('web-existing-url');
+  const budgetSubtitle = document.getElementById('budget-subtitle');
+  const budgetGroupMotion = document.getElementById('budget-group-motion');
+  const budgetGroupWeb = document.getElementById('budget-group-web');
+  const budgetGroupBoth = document.getElementById('budget-group-both');
 
   const state = {
-    currentStep: 1,
-    totalSteps: 5,
+    currentStepIndex: 0,
+    service: '', // 'motion' | 'web' | 'both'
     selectedPackage: '',
+    // Motion design fields
     objectifs: new Set(),
     objectifPrecision: '',
     materiel: '',
+    // Site web fields
+    webSector: '',
+    webHasSite: '',
+    webExistingUrl: '',
+    webGoal: '',
+    webPages: '',
+    webContent: '',
+    // Shared fields
     delai: '',
     datePrecise: '',
-    budget: '',
+    budgetMotion: '',
+    budgetWeb: '',
+    budgetBoth: '',
     submitted: false
   };
+
+  function getServiceLabel(srv = state.service) {
+    if (srv === 'motion') return 'Motion design';
+    if (srv === 'web') return 'Site web';
+    if (srv === 'both') return 'Motion design et Site web';
+    return 'Non spécifié';
+  }
+
+  function getVisibleStepKeys() {
+    if (state.service === 'web') {
+      return ['service', 'web-info', 'web-scope', 'timeline', 'budget', 'contact'];
+    }
+    if (state.service === 'both') {
+      return ['service', 'motion-obj', 'motion-mat', 'web-info', 'web-scope', 'timeline', 'budget', 'contact'];
+    }
+    return ['service', 'motion-obj', 'motion-mat', 'timeline', 'budget', 'contact'];
+  }
+
+  function getCurrentStepKey() {
+    const keys = getVisibleStepKeys();
+    const idx = Math.max(0, Math.min(keys.length - 1, state.currentStepIndex));
+    return keys[idx];
+  }
+
+  function getActiveBudgetValue() {
+    if (state.service === 'web') return state.budgetWeb;
+    if (state.service === 'both') return state.budgetBoth;
+    return state.budgetMotion;
+  }
 
   function qualificationViewIsOpen() {
     return qualificationView && !qualificationView.classList.contains('hidden');
@@ -3168,8 +3455,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updatePackageUI() {
     if (!packageBanner || !packageNameEl) return;
-    if (state.selectedPackage) {
-      packageNameEl.textContent = state.selectedPackage;
+    const label = state.selectedPackage || (state.service === 'web' ? 'Site web' : '');
+    if (label) {
+      packageNameEl.textContent = label;
       packageBanner.classList.remove('hidden');
       packageBanner.classList.add('flex');
     } else {
@@ -3179,10 +3467,48 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Pre-populate sensible Step 1 objective if user clicked a specific Forfait card and hasn't chosen yet
+  function syncSingleGroupUI(groupKey) {
+    const groupEl = document.querySelector(`[data-single-group="${groupKey}"]`);
+    if (!groupEl) return;
+    const val = state[groupKey];
+    groupEl.querySelectorAll('[data-single-option]').forEach((card) => {
+      card.classList.toggle('is-selected', card.getAttribute('data-single-option') === val);
+    });
+  }
+
+  function syncWebConditionalUI() {
+    if (!webUrlWrap) return;
+    const showUrl = state.webHasSite === 'Oui';
+    webUrlWrap.classList.toggle('hidden', !showUrl);
+  }
+
+  function syncBudgetGroupUI() {
+    const srv = state.service || 'motion';
+    if (budgetGroupMotion) budgetGroupMotion.classList.toggle('hidden', srv !== 'motion');
+    if (budgetGroupWeb) budgetGroupWeb.classList.toggle('hidden', srv !== 'web');
+    if (budgetGroupBoth) budgetGroupBoth.classList.toggle('hidden', srv !== 'both');
+
+    if (budgetSubtitle) {
+      if (srv === 'web') {
+        budgetSubtitle.textContent = 'Nos sites web sur mesure débutent à 750 $ CAD (livraison entre 10 et 15 jours ouvrables).';
+      } else if (srv === 'both') {
+        budgetSubtitle.textContent = 'Motion design dès 900 $ CAD et site web dès 750 $ CAD (livraison web en 10 à 15 jours ouvrables).';
+      } else {
+        budgetSubtitle.textContent = 'Nos productions sur mesure débutent à 900 $ CAD.';
+      }
+    }
+  }
+
   function applyPackagePreselection(pkgName) {
     if (!pkgName) return;
     state.selectedPackage = pkgName;
+
+    if (pkgName.includes('360')) {
+      state.service = 'both';
+    } else {
+      state.service = 'motion';
+    }
+    syncSingleGroupUI('service');
     updatePackageUI();
 
     if (state.objectifs.size === 0) {
@@ -3220,8 +3546,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function renderStep(stepNum) {
-    state.currentStep = Math.max(1, Math.min(state.totalSteps, stepNum));
+  function renderStep(stepIndex) {
+    const visibleKeys = getVisibleStepKeys();
+    state.currentStepIndex = Math.max(0, Math.min(visibleKeys.length - 1, stepIndex));
+    const currentKey = visibleKeys[state.currentStepIndex];
     showError('');
 
     if (state.submitted) {
@@ -3237,28 +3565,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (navControls) navControls.classList.remove('hidden');
 
     stepPanels.forEach((panel) => {
-      const s = Number(panel.getAttribute('data-step'));
-      panel.classList.toggle('is-active', s === state.currentStep);
+      panel.classList.toggle('is-active', panel.getAttribute('data-step-key') === currentKey);
     });
 
+    if (currentKey === 'web-info') syncWebConditionalUI();
+    if (currentKey === 'budget') syncBudgetGroupUI();
+
     if (stepIndicator) {
-      stepIndicator.textContent = `Étape ${state.currentStep} sur ${state.totalSteps}`;
+      stepIndicator.textContent = `Étape ${state.currentStepIndex + 1} sur ${visibleKeys.length}`;
     }
 
     if (progressBar) {
-      const pct = Math.round((state.currentStep / state.totalSteps) * 100);
+      const pct = Math.round(((state.currentStepIndex + 1) / visibleKeys.length) * 100);
       progressBar.style.width = `${pct}%`;
     }
 
     if (prevBtn) {
-      const isFirst = state.currentStep === 1;
+      const isFirst = state.currentStepIndex === 0;
       prevBtn.classList.toggle('hidden', isFirst);
       prevBtn.classList.toggle('inline-flex', !isFirst);
       prevBtn.classList.toggle('sm:inline-flex', isFirst);
       prevBtn.classList.toggle('sm:invisible', isFirst);
     }
 
-    const isFinalStep = state.currentStep === state.totalSteps;
+    const isFinalStep = currentKey === 'contact';
     if (nextBtn) {
       nextBtn.classList.toggle('hidden', isFinalStep);
       nextBtn.classList.toggle('inline-flex', !isFinalStep);
@@ -3273,7 +3603,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function getStep1SummaryText() {
+  function getMotionObjSummaryText() {
     const arr = Array.from(state.objectifs);
     const precision = (document.getElementById('objectif-precision')?.value || '').trim();
     state.objectifPrecision = precision;
@@ -3292,46 +3622,127 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'Non spécifié';
   }
 
-  function populateSummary() {
-    const s1 = document.getElementById('sum-step1');
-    const s2 = document.getElementById('sum-step2');
-    const s3 = document.getElementById('sum-step3');
-    const s4 = document.getElementById('sum-step4');
-    const pkgTag = document.getElementById('summary-package-tag');
-
-    if (s1) s1.textContent = getStep1SummaryText();
-    if (s2) s2.textContent = state.materiel || 'Non spécifié';
-    if (s3) s3.textContent = getStep3SummaryText();
-    if (s4) s4.textContent = state.budget || 'Non spécifié';
-    if (pkgTag) {
-      pkgTag.textContent = state.selectedPackage ? state.selectedPackage : 'Sur mesure';
+  function buildSummaryRows() {
+    const rows = [['Service choisi', getServiceLabel()]];
+    if (state.selectedPackage) {
+      rows.push(['Forfait pressenti', state.selectedPackage]);
     }
+
+    if (state.service === 'motion' || state.service === 'both') {
+      rows.push(['Objectif vidéo et diffusion', getMotionObjSummaryText()]);
+      rows.push(['Matériel existant', state.materiel || 'Non spécifié']);
+    }
+
+    if (state.service === 'web' || state.service === 'both') {
+      const sector = (document.getElementById('web-sector')?.value || '').trim();
+      state.webSector = sector;
+      rows.push(['Secteur d’activité', sector || 'Non spécifié']);
+
+      if (state.webHasSite === 'Oui') {
+        const url = (webUrlInput?.value || '').trim();
+        state.webExistingUrl = url;
+        rows.push(['Site existant', url ? `Oui (${url})` : 'Oui']);
+      } else if (state.webHasSite === 'Non') {
+        rows.push(['Site existant', 'Non, création complète']);
+      }
+
+      rows.push(['Objectif du site web', state.webGoal || 'Non spécifié']);
+      rows.push(['Nombre de pages', state.webPages || 'Non spécifié']);
+      rows.push(['Contenu prêt', state.webContent || 'Non spécifié']);
+    }
+
+    rows.push(['Échéancier souhaité', getStep3SummaryText()]);
+    rows.push(['Budget prévu', getActiveBudgetValue() || 'Non spécifié']);
+    return rows;
+  }
+
+  function populateSummary() {
+    const listEl = document.getElementById('dynamic-summary-list');
+    const pkgTag = document.getElementById('summary-package-tag');
+    if (pkgTag) {
+      pkgTag.textContent = state.selectedPackage || getServiceLabel();
+    }
+    if (!listEl) return;
+
+    listEl.innerHTML = '';
+    buildSummaryRows().forEach(([label, value], idx, arr) => {
+      const row = document.createElement('div');
+      row.className = 'flex flex-col sm:flex-row sm:justify-between gap-1';
+      const dt = document.createElement('dt');
+      dt.className = 'text-white/60 shrink-0';
+      dt.textContent = `${label} :`;
+      const dd = document.createElement('dd');
+      dd.className = idx === arr.length - 1 ? 'font-medium text-signal-amber sm:text-right' : 'font-medium text-white sm:text-right';
+      dd.textContent = value;
+      row.appendChild(dt);
+      row.appendChild(dd);
+      listEl.appendChild(row);
+    });
   }
 
   function validateCurrentStep() {
-    if (state.currentStep === 1) {
+    const currentKey = getCurrentStepKey();
+
+    if (currentKey === 'service') {
+      if (!state.service) {
+        showError('Veuillez choisir le service dont vous avez besoin.');
+        return false;
+      }
+    } else if (currentKey === 'motion-obj') {
       const precision = (document.getElementById('objectif-precision')?.value || '').trim();
       if (state.objectifs.size === 0 && !precision) {
         showError('Veuillez sélectionner au moins un objectif ou préciser votre besoin.');
         return false;
       }
-    } else if (state.currentStep === 2) {
+    } else if (currentKey === 'motion-mat') {
       if (!state.materiel) {
         showError('Veuillez sélectionner une option concernant votre matériel existant.');
         return false;
       }
-    } else if (state.currentStep === 3) {
-      const dateVal = (document.getElementById('date-precise')?.value || '').trim();
-      if (!state.delai && !dateVal) {
-        showError('Veuillez choisir un délai de lancement ou indiquer une date souhaitée.');
+    } else if (currentKey === 'web-info') {
+      const sector = (document.getElementById('web-sector')?.value || '').trim();
+      state.webSector = sector;
+      if (!sector) {
+        showError('Veuillez indiquer votre secteur d’activité.');
         return false;
       }
-    } else if (state.currentStep === 4) {
-      if (!state.budget) {
+      if (!state.webHasSite) {
+        showError('Veuillez indiquer si vous avez déjà un site web.');
+        return false;
+      }
+      if (state.webHasSite === 'Oui') {
+        const url = (webUrlInput?.value || '').trim();
+        state.webExistingUrl = url;
+        if (!url) {
+          showError('Veuillez entrer l’adresse (URL) de votre site web actuel.');
+          return false;
+        }
+      }
+      if (!state.webGoal) {
+        showError('Veuillez sélectionner l’objectif principal du site web.');
+        return false;
+      }
+    } else if (currentKey === 'web-scope') {
+      if (!state.webPages) {
+        showError('Veuillez sélectionner le nombre de pages souhaité.');
+        return false;
+      }
+      if (!state.webContent) {
+        showError('Veuillez indiquer si votre contenu est prêt.');
+        return false;
+      }
+    } else if (currentKey === 'timeline') {
+      const dateVal = (document.getElementById('date-precise')?.value || '').trim();
+      if (!state.delai && !dateVal) {
+        showError('Veuillez choisir un échéancier ou indiquer une date souhaitée.');
+        return false;
+      }
+    } else if (currentKey === 'budget') {
+      if (!getActiveBudgetValue()) {
         showError('Veuillez sélectionner une fourchette budgétaire prévue.');
         return false;
       }
-    } else if (state.currentStep === 5) {
+    } else if (currentKey === 'contact') {
       const name = (document.getElementById('prospect-name')?.value || '').trim();
       const company = (document.getElementById('prospect-company')?.value || '').trim();
       const email = (document.getElementById('prospect-email')?.value || '').trim();
@@ -3346,11 +3757,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
       }
     }
+
     showError('');
     return true;
   }
 
-  // Step 1 Multi-choice bindings
+  // Multi-choice bindings (Motion Objective)
   document.querySelectorAll('[data-multi-option]').forEach((card) => {
     card.addEventListener('click', () => {
       const val = card.getAttribute('data-multi-option');
@@ -3364,7 +3776,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Steps 2, 3, 4 Single-choice bindings
+  // Single-choice bindings across all dynamic groups
   document.querySelectorAll('[data-single-group]').forEach((groupEl) => {
     const groupKey = groupEl.getAttribute('data-single-group');
     const cards = Array.from(groupEl.querySelectorAll('[data-single-option]'));
@@ -3373,6 +3785,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const val = card.getAttribute('data-single-option');
         state[groupKey] = val;
         cards.forEach((c) => c.classList.toggle('is-selected', c === card));
+        if (groupKey === 'webHasSite') syncWebConditionalUI();
+        if (groupKey === 'service') {
+          updatePackageUI();
+          syncBudgetGroupUI();
+        }
         showError('');
       });
     });
@@ -3381,7 +3798,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
       if (validateCurrentStep()) {
-        renderStep(state.currentStep + 1);
+        renderStep(state.currentStepIndex + 1);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
@@ -3389,7 +3806,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      renderStep(state.currentStep - 1);
+      renderStep(state.currentStepIndex - 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
@@ -3411,13 +3828,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const recapEl = document.getElementById('confirm-recap-content');
       if (recapEl) {
         const rows = [
-          state.selectedPackage ? ['Forfait pressenti', state.selectedPackage] : null,
-          ['Objectif & diffusion', getStep1SummaryText()],
-          ['Matériel existant', state.materiel],
-          ['Délai souhaité', getStep3SummaryText()],
-          ['Budget prévu', state.budget],
+          ...buildSummaryRows(),
           ['Contact', `${name}, ${company}${phone ? ` (${phone})` : ''}`]
-        ].filter(Boolean);
+        ];
 
         recapEl.innerHTML = '';
         rows.forEach(([label, value]) => {
@@ -3436,7 +3849,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       state.submitted = true;
-      renderStep(state.totalSteps);
+      renderStep(getVisibleStepKeys().length - 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
@@ -3446,25 +3859,44 @@ document.addEventListener('DOMContentLoaded', () => {
   if (resetQualifBtn) {
     resetQualifBtn.addEventListener('click', () => {
       state.submitted = false;
-      state.currentStep = 1;
+      state.currentStepIndex = 0;
+      state.service = '';
+      state.selectedPackage = '';
       state.objectifs.clear();
+      state.objectifPrecision = '';
       state.materiel = '';
+      state.webSector = '';
+      state.webHasSite = '';
+      state.webExistingUrl = '';
+      state.webGoal = '';
+      state.webPages = '';
+      state.webContent = '';
       state.delai = '';
-      state.budget = '';
+      state.datePrecise = '';
+      state.budgetMotion = '';
+      state.budgetWeb = '';
+      state.budgetBoth = '';
       syncStep1Cards();
+      syncWebConditionalUI();
+      updatePackageUI();
       document.querySelectorAll('[data-single-option]').forEach((c) => c.classList.remove('is-selected'));
       qualifForm?.reset();
-      renderStep(1);
+      renderStep(0);
     });
   }
 
   /* ------------------------------------------------------------------------
      8. VIEW SWITCHING & URL HASH ROUTING (#soumission <-> Landing Page)
      ------------------------------------------------------------------------ */
-  function openQualificationView(packageName = '') {
+  function openQualificationView(packageName = '', preselectedService = '') {
     if (!landingView || !qualificationView) return;
     if (packageName) {
       applyPackagePreselection(packageName);
+    } else if (preselectedService) {
+      state.service = preselectedService;
+      syncSingleGroupUI('service');
+      updatePackageUI();
+      syncBudgetGroupUI();
     }
     landingView.classList.add('hidden');
     qualificationView.classList.remove('hidden');
@@ -3475,7 +3907,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
     triggerLogoEntrance(qualificationView);
-    renderStep(state.currentStep);
+    renderStep(state.currentStepIndex);
   }
 
   function closeQualificationView() {
@@ -3494,7 +3926,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-open-qualif]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const pkg = btn.getAttribute('data-open-qualif') || '';
-      openQualificationView(pkg);
+      openQualificationView(pkg, '');
+    });
+  });
+
+  document.querySelectorAll('[data-open-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const srv = btn.getAttribute('data-open-service') || 'web';
+      state.selectedPackage = '';
+      state.currentStepIndex = 0;
+      openQualificationView('', srv);
     });
   });
 
