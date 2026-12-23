@@ -31,11 +31,11 @@
   --signal-orange-deep: #d95611;
   --led-amber: #ffba52;
 
-  /* Typography */
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Strictly 2 Fonts: Plus Jakarta Sans (Display Titles) & JetBrains Mono (All Body Text) */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'JetBrains Mono', monospace;
   --font-mono: 'JetBrains Mono', monospace;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Plus Jakarta Sans', sans-serif;
 }
 
 * {
@@ -123,7 +123,7 @@ input {
 }
 
 .font-editorial {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
 }
 
 /* Notice: Reference H1 is sleek Medium (500) with fluid responsive clamp */

@@ -11,10 +11,10 @@
   <meta property="og:description" content="Agence Klip conçoit des animations publicitaires et des sites web sur mesure pour propulser les entreprises de services d'ici." />
   <meta property="og:url" content="https://agence-klip.vercel.app/" />
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono & Instrument Serif -->
+  <!-- Google Fonts: Strictly 2 Fonts (Plus Jakarta Sans for Display Titles + JetBrains Mono for All Texts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,10 +23,10 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
-            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"JetBrains Mono"', 'monospace'],
             mono: ['"JetBrains Mono"', 'monospace'],
-            serif: ['"Instrument Serif"', 'serif']
+            serif: ['"Plus Jakarta Sans"', 'sans-serif']
           },
           colors: {
             canvas: '#C6C7CA',
@@ -82,11 +82,11 @@
   --signal-orange-deep: #d95611;
   --led-amber: #ffba52;
 
-  /* Typography */
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Strictly 2 Fonts: Plus Jakarta Sans (Display Titles) & JetBrains Mono (All Body Text) */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'JetBrains Mono', monospace;
   --font-mono: 'JetBrains Mono', monospace;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Plus Jakarta Sans', sans-serif;
 }
 
 * {
@@ -174,7 +174,7 @@ input {
 }
 
 .font-editorial {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
 }
 
 /* Notice: Reference H1 is sleek Medium (500) with fluid responsive clamp */
