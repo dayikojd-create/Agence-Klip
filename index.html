@@ -77,12 +77,9 @@
 
         <!-- Right Tactile Obsidian CTA + Mobile Hamburger -->
         <div class="flex items-center gap-2">
-          <button type="button" data-open-qualif="" class="btn-obsidian rounded-[10px] px-3 sm:px-4.5 py-2 sm:py-2.5 text-xs sm:text-[13px] font-medium inline-flex items-center gap-1.5 sm:gap-2 group whitespace-nowrap">
+          <button type="button" data-open-qualif="" class="btn-obsidian cta-vibrate rounded-[10px] px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-[13px] font-medium inline-flex items-center justify-center whitespace-nowrap">
             <span class="hidden sm:inline">Démarrer un projet</span>
             <span class="sm:hidden">Soumission</span>
-            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10h11m0 0l-3.8-3.8M15.5 10l-3.8 3.8" />
-            </svg>
           </button>
 
           <button type="button" id="mobile-menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" class="md:hidden btn-frosted w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0">
@@ -141,9 +138,9 @@
               <span class="block text-[#8E9095]">qui captent l'attention.</span>
             </h1>
 
-            <!-- Clean Body Copy featuring Animated Letter-by-Letter "Agence Klip" -->
-            <p class="text-[14.5px] sm:text-[15px] leading-[1.65] text-[#4E5055] max-w-[500px]">
-              <span class="klip-brand-trigger inline-block font-semibold text-obsidian-900">
+            <!-- Clean Body Copy featuring Animated Letter-by-Letter "Agence Klip" (Same opacity as "qui captent l'attention.") -->
+            <p class="text-[14.5px] sm:text-[15px] leading-[1.65] text-[#8E9095] max-w-[500px]">
+              <span class="klip-brand-trigger inline-block font-semibold text-[#8E9095]">
                 <span class="klip-brand-word" aria-label="Agence Klip">
                   <span class="klip-char" style="--char-index:0">A</span><span class="klip-char" style="--char-index:1">g</span><span class="klip-char" style="--char-index:2">e</span><span class="klip-char" style="--char-index:3">n</span><span class="klip-char" style="--char-index:4">c</span><span class="klip-char" style="--char-index:5">e</span><span class="klip-char is-space" style="--char-index:6">&nbsp;</span><span class="klip-char" style="--char-index:7">K</span><span class="klip-char" style="--char-index:8">l</span><span class="klip-char" style="--char-index:9">i</span><span class="klip-char" style="--char-index:10">p</span>
                 </span>
@@ -153,11 +150,8 @@
 
             <!-- Dual Matching-Height CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5 pt-1">
-              <button type="button" data-open-qualif="" class="btn-obsidian rounded-[12px] h-12 px-6 text-[13.5px] font-medium inline-flex items-center justify-center gap-2.5 group">
+              <button type="button" data-open-qualif="" class="btn-obsidian cta-vibrate rounded-[12px] h-12 px-7 text-[13.5px] font-medium inline-flex items-center justify-center">
                 <span>Qualifier mon projet</span>
-                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10h11m0 0l-3.8-3.8M15.5 10l-3.8 3.8" />
-                </svg>
               </button>
 
               <button type="button" data-open-showreel class="btn-frosted rounded-[12px] h-12 px-7 text-[13.5px] font-medium inline-flex items-center justify-center">
@@ -165,36 +159,15 @@
               </button>
             </div>
 
-            <!-- Bottom-Left Studio 3D Hardware Thumbnail + 3 Circular Hairline Social Icons -->
+            <!-- Bottom-Left Studio Camera Image + 3 Circular Hairline Social Icons -->
             <div class="pt-5 flex flex-wrap items-center gap-6">
-              <button type="button" data-open-showreel aria-label="Ouvrir le Showreel vidéo" class="group relative w-[166px] h-[94px] rounded-[16px] overflow-hidden shadow-md border border-white/40 bg-[#2F3034] focus:outline-none">
-                <svg class="w-full h-full transition-transform duration-500 group-hover:scale-105" viewBox="0 0 166 94" fill="none" aria-hidden="true">
-                  <rect width="166" height="94" fill="url(#thumbWall)"/>
-                  <path d="M12 83L34 77H158V88H12V83Z" fill="#D5D6D9"/>
-                  <rect x="12" y="83" width="146" height="6" fill="#9A9CA1"/>
-                  <rect x="44" y="34" width="14" height="44" rx="2" fill="#8C6252"/>
-                  <line x1="47" y1="35" x2="47" y2="77" stroke="#D8B4A0" stroke-width="1.5"/>
-                  <line x1="51" y1="35" x2="51" y2="77" stroke="#D8B4A0" stroke-width="1.5"/>
-                  <line x1="55" y1="35" x2="55" y2="77" stroke="#D8B4A0" stroke-width="1.5"/>
-                  <rect x="57" y="32" width="66" height="47" rx="4" fill="url(#thumbMetal)" stroke="#525358" stroke-width="1"/>
-                  <rect x="64" y="37" width="16" height="9" rx="2" fill="#232428"/>
-                  <circle cx="109" cy="42" r="5" fill="#232428" stroke="#707277" stroke-width="1.2"/>
-                  <circle cx="73" cy="63" r="14" fill="#77B5D9" stroke="#2D3136" stroke-width="1.8"/>
-                  <circle cx="73" cy="63" r="2.2" fill="#1E2024"/>
-                  <circle cx="104" cy="63" r="14" fill="#8F685B" stroke="#2D3136" stroke-width="1.8"/>
-                  <circle cx="104" cy="63" r="10" stroke="#B68F81" stroke-width="1"/>
-                  <defs>
-                    <linearGradient id="thumbWall" x1="0" y1="0" x2="166" y2="94" gradientUnits="userSpaceOnUse">
-                      <stop offset="0" stop-color="#3E4045"/>
-                      <stop offset="1" stop-color="#232428"/>
-                    </linearGradient>
-                    <linearGradient id="thumbMetal" x1="57" y1="32" x2="123" y2="79" gradientUnits="userSpaceOnUse">
-                      <stop offset="0" stop-color="#D4D5D8"/>
-                      <stop offset="1" stop-color="#8A8C91"/>
-                    </linearGradient>
-                  </defs>
-                </svg>
-                <span class="absolute top-2 left-2.5 px-1.5 py-0.5 rounded bg-black/50 backdrop-blur-sm font-mono-tech text-[8px] text-white/90 tracking-wider">
+              <button type="button" data-open-showreel aria-label="Ouvrir le Showreel vidéo" class="group relative w-[166px] h-[94px] rounded-[16px] overflow-hidden shadow-md border border-white/60 bg-white focus:outline-none">
+                <img
+                  src="assets/camera-preview.jpg"
+                  alt="Caméra 4K Ultra HD Agence Klip"
+                  class="w-full h-full object-cover object-[50%_76%] transition-transform duration-500 group-hover:scale-105 block"
+                />
+                <span class="absolute top-2 left-2.5 px-1.5 py-0.5 rounded bg-black/65 backdrop-blur-sm font-mono-tech text-[8px] text-white/95 tracking-wider">
                   <span id="mini-reel-caption">SHOWREEL</span>
                 </span>
               </button>
@@ -410,7 +383,7 @@
 
           <div class="showreel-glow-wrapper">
             <div class="relative z-10 rounded-2xl sm:rounded-3xl p-2 sm:p-3.5 obsidian-card">
-              <div class="relative aspect-[4/3] sm:aspect-video w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#101114] border border-white/10">
+              <div class="relative aspect-video w-full rounded-xl sm:rounded-2xl overflow-hidden bg-black border border-white/10">
                 <video
                   id="hero-showreel-video"
                   src="assets/Agence_Klip_video_demo.mp4"
@@ -419,7 +392,7 @@
                   muted
                   playsinline
                   preload="auto"
-                  class="w-full h-full object-cover cursor-pointer block"
+                  class="w-full h-full object-contain bg-black cursor-pointer block"
                   aria-label="Aperçu vidéo Agence Klip"
                 ></video>
 
@@ -467,31 +440,31 @@
         </div>
       </section>
 
-      <!-- 3. BANDEAU DE CONFIANCE (UNIQUEMENT MD CAR WASH ET AGENCE KLIP, ZÉRO FAUX CLIENT) -->
+      <!-- 3. BANDEAU DE CONFIANCE (TOUJOURS HORIZONTAL SUR MOBILE ET DESKTOP) -->
       <section aria-label="Entreprises partenaires au Québec" class="border-y border-white/45 bg-white/10 backdrop-blur-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-9">
-          <p class="text-center font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#4E5055] mb-7">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-9">
+          <p class="text-center font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#4E5055] mb-6 sm:mb-7">
             Ils nous font confiance au Québec
           </p>
-          <div class="flex flex-wrap items-center justify-center gap-12 sm:gap-20 opacity-80">
+          <div class="flex flex-nowrap items-center justify-center gap-6 sm:gap-16 opacity-80">
             <!-- MD Car Wash -->
-            <div class="flex items-center gap-3 grayscale hover:grayscale-0 hover:opacity-100 transition-all text-[#1E1F23]">
-              <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <div class="flex items-center gap-2 sm:gap-3 grayscale hover:grayscale-0 hover:opacity-100 transition-all text-[#1E1F23] whitespace-nowrap">
+              <svg class="w-5 h-5 sm:w-7 sm:h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                 <rect x="2.5" y="2.5" width="23" height="23" rx="6" stroke="currentColor" stroke-width="2"/>
                 <path d="M7.5 17.5L9.8 11.5H18.2L20.5 17.5H7.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
                 <circle cx="10.5" cy="17.8" r="1.6" fill="currentColor"/>
                 <circle cx="17.5" cy="17.8" r="1.6" fill="currentColor"/>
               </svg>
-              <span class="font-display font-semibold text-lg tracking-tight">MD Car Wash</span>
+              <span class="font-display font-semibold text-sm sm:text-lg tracking-tight">MD Car Wash</span>
             </div>
 
             <!-- Agence Klip -->
-            <div class="flex items-center gap-3 grayscale hover:grayscale-0 hover:opacity-100 transition-all text-[#1E1F23]">
-              <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <div class="flex items-center gap-2 sm:gap-3 grayscale hover:grayscale-0 hover:opacity-100 transition-all text-[#1E1F23] whitespace-nowrap">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                 <path d="M13.6 3.5L3.2 22.8H8.6L13.6 13.4V3.5Z" fill="currentColor"/>
                 <path d="M15.4 7.2L23.8 22.8H18.2L14.2 15.3L15.4 7.2Z" fill="currentColor"/>
               </svg>
-              <span class="font-display font-semibold text-lg tracking-tight">Agence Klip</span>
+              <span class="font-display font-semibold text-sm sm:text-lg tracking-tight">Agence Klip</span>
             </div>
           </div>
         </div>

@@ -279,6 +279,39 @@ input {
     inset 0 1px 1px rgba(255, 255, 255, 0.34);
 }
 
+/* Tactile CTA Vibration Effect */
+.cta-vibrate {
+  animation: ctaVibratePulse 3.2s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.cta-vibrate:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ctaVibratePulse {
+  0%, 78%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  81% {
+    transform: translate3d(-2px, 0, 0) rotate(-0.6deg);
+  }
+  84% {
+    transform: translate3d(2px, 0, 0) rotate(0.6deg);
+  }
+  87% {
+    transform: translate3d(-2px, 0, 0) rotate(-0.5deg);
+  }
+  90% {
+    transform: translate3d(2px, 0, 0) rotate(0.5deg);
+  }
+  93% {
+    transform: translate3d(-1px, 0, 0) rotate(-0.2deg);
+  }
+  96% {
+    transform: translate3d(1px, 0, 0) rotate(0.2deg);
+  }
+}
+
 /* Secondary Hairline Outline Button ("View Our Work" 1:1 Replica) */
 .btn-frosted {
   background: rgba(255, 255, 255, 0.05);
